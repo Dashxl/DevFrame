@@ -11,7 +11,7 @@ export const Hero = () => {
   const glance = [
     { label: t("Focus", "Enfoque"), value: t("Web & mobile products", "Productos web y móviles") },
     { label: t("Core stack", "Stack principal"), value: "Flutter · Next.js · Node.js" },
-    { label: t("Currently", "Actualmente"), value: t("Building Antoja & ArmonyX", "Construyendo Antoja y ArmonyX") },
+    { label: t("Currently", "Actualmente"), value: t("Building Antoja", "Construyendo Antoja") },
   ];
 
   return (

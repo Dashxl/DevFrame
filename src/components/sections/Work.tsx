@@ -119,48 +119,6 @@ const getProjects = (lang: Lang): Project[] => {
     },
   ];
 
-  const armonyxShots: AppShot[] = [
-    {
-      name: t("Home", "Inicio"),
-      slides: [
-        {
-          headline: t("Your neighborhood, without the chaos", "Tu fraccionamiento, sin caos"),
-          src: "/armonyx/armonyx-resident-home-phone.webp",
-          alt: t(
-            "ArmonyX resident app home with the active house, its incident reports with risk scores and recent visitor access",
-            "Inicio de la app de residentes de ArmonyX con la casa activa, sus reportes de incidentes con nivel de riesgo y los accesos recientes de visitantes"
-          ),
-        },
-      ],
-    },
-    {
-      name: t("Community map", "Mapa de la comunidad"),
-      slides: [
-        {
-          headline: t("Your community, on the map", "Tu comunidad, en el mapa"),
-          src: "/armonyx/armonyx-resident-map-phone.webp",
-          alt: t(
-            "ArmonyX interactive map of Las Fincas Residencial with the resident's house highlighted and amenities marked",
-            "Mapa interactivo de ArmonyX de Las Fincas Residencial con la casa del residente resaltada y las amenidades marcadas"
-          ),
-        },
-      ],
-    },
-    {
-      name: t("QR access", "Acceso con QR"),
-      slides: [
-        {
-          headline: t("Secure access with a QR", "Acceso seguro con un QR"),
-          src: "/armonyx/armonyx-resident-qr-phone.webp",
-          alt: t(
-            "ArmonyX visitor QR code with its remaining validity, visitor name and destination house",
-            "Código QR de visitante de ArmonyX con su vigencia restante, el nombre del visitante y la casa de destino"
-          ),
-        },
-      ],
-    },
-  ];
-
   const civixShots: AppShot[] = [
     {
       name: t("Neighborhood risk", "Riesgo en la colonia"),
@@ -278,35 +236,6 @@ const getProjects = (lang: Lang): Project[] => {
       ),
       tags: ["Next.js", "TypeScript", "Express", "Prisma", "PostgreSQL", "Leaflet", "Socket.IO", "PWA"],
       shots: civixShots,
-    },
-    {
-      title: "ArmonyX",
-      category: t("SaaS · Residential communities", "SaaS · Comunidades residenciales"),
-      role: t("Tech lead & backend developer", "Líder técnico y desarrollador backend"),
-      desc: t(
-        "A platform for managing private residential communities in Mexico. Administrators, residents and guards work on the same real-time system instead of WhatsApp groups, paper logs and spreadsheets.",
-        "Una plataforma para administrar comunidades residenciales privadas en México. Administradores, residentes y guardias trabajan en un mismo sistema en tiempo real, en lugar de grupos de WhatsApp, bitácoras en papel y hojas de cálculo."
-      ),
-      highlights: t(
-        [
-          "Led the technical direction and designed the interfaces",
-          "Incident reports with photo and map pin, validated by AI and scored for risk",
-          "QR access for visitors and couriers, scanned by guards at the gate",
-          "Multi-tenant Express and PostgreSQL backend with real-time updates over Socket.IO",
-          "Interactive map of the community built with MapLibre GL",
-        ],
-        [
-          "Lideré la dirección técnica y diseñé las interfaces",
-          "Reportes de incidentes con foto y ubicación en el mapa, validados por IA y calificados por riesgo",
-          "Acceso con QR para visitantes y paquetería, escaneado por los guardias en la caseta",
-          "Backend multi-tenant en Express y PostgreSQL con actualizaciones en tiempo real por Socket.IO",
-          "Mapa interactivo de la comunidad construido con MapLibre GL",
-        ]
-      ),
-      tags: ["Next.js", "TypeScript", "Express", "Prisma", "PostgreSQL", "Socket.IO", "MapLibre GL"],
-      shots: armonyxShots,
-      liveUrl: "https://armony-x.vercel.app",
-      liveLabel: t("Visit site", "Visitar sitio"),
     },
     {
       title: "Cipher-AI",

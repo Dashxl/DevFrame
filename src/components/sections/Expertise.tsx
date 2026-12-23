@@ -66,8 +66,8 @@ export const Expertise = () => {
     {
       name: t("Leadership", "Liderazgo"),
       desc: t(
-        "Led Antoja from the first idea and acted as technical lead on ArmonyX and CiviX.",
-        "Lideré Antoja desde la primera idea y fui líder técnico en ArmonyX y CiviX."
+        "Led Antoja from the first idea and acted as technical lead on CiviX.",
+        "Lideré Antoja desde la primera idea y fui líder técnico en CiviX."
       ),
     },
     {
