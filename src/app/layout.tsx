@@ -1,18 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, DM_Mono } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/i18n";
 
-const dmSans = DM_Sans({
+// One variable family for everything: the width axis goes from the tall, narrow display cut to normal text.
+const archivo = Archivo({
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-dm-sans",
-});
-
-const dmMono = DM_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-dm-mono",
+  axes: ["wdth"],
+  variable: "--font-archivo",
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://dev-frame.vercel.app";
@@ -44,6 +39,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: "#0b0e14",
 };
 
 // Runs before first paint so the page never flashes the wrong theme.
@@ -63,10 +59,10 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <noscript>
-          <style>{`[data-logo-intro]{display:none}`}</style>
+          <style>{`[data-logo-intro],[data-ride-doors]{display:none}[data-ride],[data-ride-frame],[data-ride-scene]{position:relative!important;height:auto!important;visibility:visible!important}[data-ride-scene]{min-height:100svh}`}</style>
         </noscript>
       </head>
-      <body className={`${dmSans.variable} ${dmMono.variable}`}>
+      <body className={archivo.variable}>
         <LanguageProvider>
           <main>{children}</main>
         </LanguageProvider>

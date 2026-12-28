@@ -15,7 +15,7 @@ export const LanguageToggle = () => {
     <div
       role="group"
       aria-label={t("Language", "Idioma")}
-      className="flex h-9 items-center rounded-full border border-border p-0.5 font-mono text-[11px]"
+      className="flex h-9 items-center rounded-full p-0.5 text-xs font-bold ring-1 ring-white/20"
     >
       {options.map((option) => (
         <button
@@ -28,8 +28,8 @@ export const LanguageToggle = () => {
           className={cn(
             "h-full rounded-full px-2.5 transition-colors",
             lang === option.code
-              ? "bg-foreground text-background"
-              : "text-muted-foreground hover:text-foreground"
+              ? "bg-white text-steel-950"
+              : "text-white/80 hover:text-white"
           )}
         >
           {option.label}

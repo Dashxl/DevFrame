@@ -1,23 +1,27 @@
 import { LogoIntro } from "@/components/sections/LogoIntro";
 import { Navbar } from "@/components/sections/Navbar";
-import { Hero } from "@/components/sections/Hero";
-import { Expertise } from "@/components/sections/Expertise";
-import { Work } from "@/components/sections/Work";
+import { ElevatorRide } from "@/components/sections/ElevatorRide";
+import { Antoja } from "@/components/sections/Antoja";
+import { AntojaWeb } from "@/components/sections/AntojaWeb";
+import { Civix } from "@/components/sections/Civix";
+import { Cipher } from "@/components/sections/Cipher";
 import { Experience } from "@/components/sections/Experience";
-import { Footer } from "@/components/sections/Footer";
-import { PanelTransition } from "@/components/ui/PanelTransition";
+import { Tools } from "@/components/sections/Tools";
+import { Contact } from "@/components/sections/Contact";
 
 export default function Home() {
   return (
-    <div className="flex flex-col">
+    <>
       <LogoIntro />
       <Navbar />
-      <Hero />
-      <PanelTransition title={{ en: "Experience", es: "Experiencia" }} />
+      <ElevatorRide />
+      <Antoja />
+      <AntojaWeb />
+      <Civix />
+      <Cipher />
       <Experience />
-      <Expertise />
-      <Work />
-      <Footer />
-    </div>
+      <Tools />
+      <Contact />
+    </>
   );
 }

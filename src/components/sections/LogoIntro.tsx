@@ -1,15 +1,18 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { ElevatorDoors } from "@/components/ui/ElevatorDoors";
 import { PORTRAIT, PORTRAIT_STROKE } from "@/components/ui/avatarPaths";
 import { LOGO_VIEWBOX, WORDMARK_LINE_1, WORDMARK_LINE_2 } from "@/components/ui/logoIntroPaths";
 
-// Timeline, in ms: draw -> fill -> hold -> fade out.
+// Timeline, in ms: draw -> fill -> hold -> the drawing fades -> the doors open on the page.
 const DRAW_MS = 1200;
 const FILL_AT = 1560; // after the last contour (latest delay 340ms + DRAW_MS) has finished drawing
 const FILL_MS = 450;
-const FADE_AT = 2400;
-const TOTAL_MS = 2900;
+const FADE_AT = 2250;
+const FADE_MS = 300;
+const OPEN_AT = 2450;
+const TOTAL_MS = 3400;
 const REDUCED_HOLD_MS = 1200;
 const SEEN_KEY = "intro-seen";
 
@@ -31,7 +34,8 @@ export const LogoIntro = () => {
   const [done, setDone] = useState(false);
 
   const rootRef = useRef<HTMLDivElement>(null);
-  const backdropRef = useRef<HTMLDivElement>(null);
+  const leftDoorRef = useRef<HTMLDivElement>(null);
+  const rightDoorRef = useRef<HTMLDivElement>(null);
   const logoRef = useRef<SVGGElement>(null);
   const outlineRef = useRef<SVGGElement>(null);
   const filledRef = useRef<SVGGElement>(null);
@@ -50,11 +54,13 @@ export const LogoIntro = () => {
       path.style.strokeOpacity = progress > 0 ? "1" : "0";
     });
     const fill = ease((time - FILL_AT) / FILL_MS);
-    const fade = 1 - ease((time - FADE_AT) / (TOTAL_MS - FADE_AT));
+    const fade = 1 - ease((time - FADE_AT) / FADE_MS);
+    const away = 101 * ease((time - OPEN_AT) / (TOTAL_MS - OPEN_AT));
     if (filledRef.current) filledRef.current.style.opacity = String(fill);
     if (outlineRef.current) outlineRef.current.style.opacity = String(1 - fill);
     if (logoRef.current) logoRef.current.style.opacity = String(fade);
-    if (backdropRef.current) backdropRef.current.style.opacity = String(fade);
+    if (leftDoorRef.current) leftDoorRef.current.style.transform = `translate3d(${-away}%, 0, 0)`;
+    if (rightDoorRef.current) rightDoorRef.current.style.transform = `translate3d(${away}%, 0, 0)`;
   }, []);
 
   const finish = useCallback(() => {
@@ -174,7 +180,9 @@ export const LogoIntro = () => {
       data-logo-intro
       className="fixed inset-0 z-[100] grid place-items-center overflow-hidden"
     >
-      <div ref={backdropRef} aria-hidden className="absolute inset-0 bg-background" />
+      <div aria-hidden className="absolute inset-0">
+        <ElevatorDoors leftRef={leftDoorRef} rightRef={rightDoorRef} closed />
+      </div>
 
       <svg
         viewBox={LOGO_VIEWBOX}
@@ -187,7 +195,7 @@ export const LogoIntro = () => {
             fill="none"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="stroke-foreground dark:[filter:drop-shadow(0_0_0.5px_var(--foreground))]"
+            className="stroke-white"
           >
             {PORTRAIT.map((_, i) => stroke(i))}
           </g>
@@ -196,13 +204,13 @@ export const LogoIntro = () => {
             fill="none"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="stroke-foreground"
+            className="stroke-white"
           >
             {WORDMARK.map((_, i) => stroke(WORDMARK_AT + i))}
           </g>
           <g ref={filledRef} style={{ opacity: 0 }}>
             {WORDMARK.map((glyph, i) => (
-              <path key={i} d={glyph.d} className="fill-foreground" />
+              <path key={i} d={glyph.d} className="fill-white" />
             ))}
           </g>
         </g>

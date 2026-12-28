@@ -26,7 +26,7 @@ const positiveMod = (v: number, m: number) => ((v % m) + m) % m;
 
 const textStyle = {
   fontFamily: "var(--font-sans)",
-  fontWeight: 700,
+  fontWeight: 800,
   fontSize: FONT_SIZE,
   letterSpacing: LETTER_SPACING,
 } as const;
@@ -284,7 +284,7 @@ export const CurvedTicker = ({ message, label }: Props) => {
       </svg>
 
       {!reduced && (
-        <div className="mx-auto mt-3 flex max-w-[75rem] justify-end px-6">
+        <div className="mx-auto mt-3 flex max-w-[88rem] justify-end px-5">
           <button
             type="button"
             onClick={toggle}

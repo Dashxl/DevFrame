@@ -1,86 +1,46 @@
 "use client";
 
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeader } from "@/components/ui/SectionHeader";
 import { useLang } from "@/lib/i18n";
 
 export const Experience = () => {
   const { t } = useLang();
 
-  const position = {
-    company: "Honda Avante",
-    location: "Tepic, Nayarit",
-    role: t("Internship, Development department", "Prácticas profesionales, departamento de Desarrollo"),
-    period: t("May – August 2025", "Mayo – agosto de 2025"),
-  };
-
-  const education = {
-    school: "Universidad Tecnológica de la Costa",
-    degrees: [
-      {
-        name: t("Software Development and Management Engineering", "Ingeniería en Desarrollo y Gestión de Software"),
-        status: t("In progress · expected April 2027", "En curso · término previsto abril de 2027"),
-      },
-      {
-        name: t(
-          "TSU in Information Technologies, Multiplatform Software Development",
-          "TSU en Tecnologías de la Información, Desarrollo de Software Multiplataforma"
-        ),
-        status: t("Completed", "Concluido"),
-      },
-    ],
-  };
+  const entries = [
+    {
+      place: "Honda Avante",
+      when: t("May to August 2025, Tepic", "Mayo a agosto de 2025, Tepic"),
+      what: t("Internship, Development department", "Prácticas profesionales, departamento de Desarrollo"),
+      desc: t(
+        "On my own, I built a human resources system that brings employees and positions into one place, links training courses to each person and tracks hires, leaves, absences and vacations. PHP, Laravel, MySQL and Tailwind CSS.",
+        "Construí yo solo un sistema de recursos humanos que reúne empleados y puestos en un solo lugar, vincula los cursos de capacitación a cada persona y lleva altas, bajas, ausencias y vacaciones. PHP, Laravel, MySQL y Tailwind CSS."
+      ),
+    },
+    {
+      place: "Universidad Tecnológica de la Costa",
+      when: t("Expected April 2027", "Término previsto: abril de 2027"),
+      what: t("Software Development and Management Engineering", "Ingeniería en Desarrollo y Gestión de Software"),
+      desc: t(
+        "I already hold its two-year technical degree (TSU) in Information Technologies, Multiplatform Software Development.",
+        "Ya concluí ahí el TSU en Tecnologías de la Información, área Desarrollo de Software Multiplataforma."
+      ),
+    },
+  ];
 
   return (
-    <section id="experience" className="border-t border-border px-6 py-16 md:py-20">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeader
-          index="01"
-          label={t("Experience", "Experiencia")}
-          title={t(
-            <>
-              Experience beyond <em className="text-accent">my own projects</em>.
-            </>,
-            <>
-              Experiencia más allá de <em className="text-accent">mis propios proyectos</em>.
-            </>
-          )}
-        />
-
-        <div className="border-t border-border">
-          <Reveal>
-            <article className="grid gap-3 border-b border-border py-6 md:grid-cols-[1fr_1.4fr] md:gap-12 md:py-8">
-              <div>
-                <h3 className="display text-2xl md:text-3xl">{position.company}</h3>
-                <p className="label mt-3">{position.location}</p>
-              </div>
-              <div>
-                <p className="text-lg font-medium tracking-tight">{position.role}</p>
-                <p className="label mt-2">{position.period}</p>
+    <section id="experience" data-floor="experience" className="bg-surface px-5 pb-20 pt-28 md:px-[2.4vw] md:pb-28 md:pt-36">
+      <div className="mx-auto max-w-[88rem]">
+        <h2 className="sr-only">{t("Experience and education", "Experiencia y educación")}</h2>
+        <div className="space-y-20 md:space-y-28">
+          {entries.map((entry) => (
+            <article key={entry.place} className="reveal grid gap-6 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+              <h3 className="display-tall text-[clamp(4rem,11.5vw,10.5rem)]">{entry.place}</h3>
+              <div className="max-w-xl lg:self-end">
+                <p className="text-xl font-bold leading-snug md:text-2xl">{entry.what}</p>
+                <p className="mt-1 text-lg text-accent">{entry.when}</p>
+                <p className="mt-4 text-pretty text-lg leading-relaxed text-muted-foreground">{entry.desc}</p>
               </div>
             </article>
-          </Reveal>
-        </div>
-
-        <div className="mt-14 md:mt-16">
-          <Reveal>
-            <h3 className="label mb-6">{t("Education", "Educación")}</h3>
-          </Reveal>
-          <div className="border-t border-border">
-            <Reveal>
-              <article className="grid gap-3 border-b border-border py-6 md:grid-cols-[1fr_1.4fr] md:gap-12 md:py-8">
-                <h4 className="display text-2xl md:text-3xl">{education.school}</h4>
-                <ul className="space-y-5">
-                  {education.degrees.map((degree) => (
-                    <li key={degree.name}>
-                      <p className="text-lg font-medium tracking-tight">{degree.name}</p>
-                      <p className="label mt-2">{degree.status}</p>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            </Reveal>
-          </div>
+          ))}
         </div>
       </div>
     </section>

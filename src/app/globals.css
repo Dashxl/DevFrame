@@ -3,43 +3,53 @@
 /* Lets utilities react to the active theme: `dark:` matches [data-theme="dark"]. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* The one-line hero needs a landscape screen; phones and upright tablets get the stacked one. */
+@custom-variant wide (@media (min-width: 48rem) and (min-aspect-ratio: 5/4));
+
 /*
-  Palette — warm paper, ink and a single deep-purple accent.
-  An inline script in <head> sets data-theme from the saved choice or the OS
-  preference before first paint. The :not([data-theme]) block is the no-JS fallback.
+  Palette: the elevator in the portrait. Brushed steel, with a cyan light on the left and a violet one on the right.
+  The hero, the doors and the contact section are always steel. Each project brings its own brand color.
+  Only the "ground" tokens below follow the theme. An inline script in <head> sets data-theme before first paint.
 */
 :root {
+  --steel-950: #0b0e14;
+  --steel-900: #121720;
+  --steel-700: #2a3342;
+  --steel-300: #aab6c8;
+  --cyan: #9dd9ee;
+  --violet: #c79bf2;
+
   color-scheme: light;
-  --background: oklch(0.985 0.005 90);
-  --foreground: oklch(0.21 0.01 260);
-  --surface: oklch(0.965 0.007 90);
-  --muted-foreground: oklch(0.5 0.012 260);
-  --border: oklch(0.9 0.008 90);
-  --accent: oklch(0.47 0.17 295);
-  --accent-foreground: oklch(0.985 0.005 90);
+  --background: #e6eaf1;
+  --foreground: #10151e;
+  --surface: #f4f6fa;
+  --muted-foreground: #4d586a;
+  --border: #c5cedb;
+  --accent: #6233c4;
+  --accent-foreground: #ffffff;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --background: oklch(0.17 0.006 260);
-  --foreground: oklch(0.95 0.005 90);
-  --surface: oklch(0.21 0.008 260);
-  --muted-foreground: oklch(0.7 0.01 260);
-  --border: oklch(0.29 0.008 260);
-  --accent: oklch(0.78 0.12 295);
-  --accent-foreground: oklch(0.17 0.006 260);
+  --background: #10141c;
+  --foreground: #edf1f7;
+  --surface: #1a202b;
+  --muted-foreground: #a5b0c1;
+  --border: #323c4c;
+  --accent: #c79bf2;
+  --accent-foreground: #10141c;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --background: oklch(0.17 0.006 260);
-    --foreground: oklch(0.95 0.005 90);
-    --surface: oklch(0.21 0.008 260);
-    --muted-foreground: oklch(0.7 0.01 260);
-    --border: oklch(0.29 0.008 260);
-    --accent: oklch(0.78 0.12 295);
-    --accent-foreground: oklch(0.17 0.006 260);
+    --background: #10141c;
+    --foreground: #edf1f7;
+    --surface: #1a202b;
+    --muted-foreground: #a5b0c1;
+    --border: #323c4c;
+    --accent: #c79bf2;
+    --accent-foreground: #10141c;
   }
 }
 
@@ -51,44 +61,134 @@
   --color-border: var(--border);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+  --color-steel-950: var(--steel-950);
+  --color-steel-900: var(--steel-900);
+  --color-steel-700: var(--steel-700);
+  --color-steel-300: var(--steel-300);
+  --color-cyan: var(--cyan);
+  --color-violet: var(--violet);
+
+  /* Antoja's own brand palette. */
+  --color-chile: #c22e1e;
+  --color-chile-deep: #97200f;
+  --color-maiz: #f6b93b;
+  --color-crema: #fbf5ec;
+  --color-noche: #1d0a12;
+
+  /* CiviX's own brand palette. */
+  --color-civix: #0a1120;
+  --color-lima: #c6f53c;
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
   }
   body {
     @apply bg-background font-sans text-foreground antialiased;
   }
   ::selection {
-    background: var(--accent);
-    color: var(--accent-foreground);
+    background: var(--violet);
+    color: var(--steel-950);
   }
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid currentColor;
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 4px;
   }
 }
 
 @layer utilities {
+  /* Tall, narrow and heavy: the display cut. */
   .display {
-    @apply text-balance font-medium tracking-[-0.035em];
+    font-stretch: 75%;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 0.92;
+    text-wrap: balance;
   }
-  .label {
-    @apply font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground;
+  .display-tall {
+    font-stretch: 62%;
+    font-weight: 900;
+    letter-spacing: -0.015em;
+    line-height: 0.78;
   }
   .link-underline {
-    @apply underline decoration-border decoration-1 underline-offset-[6px] transition-colors hover:decoration-accent;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    transition: text-decoration-color 0.2s;
+  }
+  .link-underline:hover {
+    text-decoration-color: currentColor;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Elevator doors: brushed steel lit by the two lamps of the portrait. */
+.steel-door {
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.022) 0 1px, transparent 1px 4px),
+    var(--lamp),
+    linear-gradient(180deg, #46546a 0%, #2a3443 26%, #1a212c 62%, #10151d 100%);
+}
+.steel-door-left {
+  --lamp: radial-gradient(75% 55% at 45% 0%, rgb(157 217 238 / 0.55), transparent 70%);
+  box-shadow: inset -1px 0 0 rgb(255 255 255 / 0.28), inset -14px 0 24px -14px rgb(0 0 0 / 0.75);
+}
+.steel-door-right {
+  --lamp: radial-gradient(75% 55% at 55% 0%, rgb(199 155 242 / 0.55), transparent 70%);
+  box-shadow: inset 1px 0 0 rgb(0 0 0 / 0.7), inset 14px 0 24px -14px rgb(0 0 0 / 0.75);
+}
+
+/* The long captures travel inside their frame: from the top of the page to its footer, and back. */
+@keyframes page-tour {
+  0%, 3% { transform: translateY(0); }
+  97%, 100% { transform: translateY(calc(-100% + 100cqh)); }
+}
+.page-tour {
+  animation: page-tour 60s linear infinite alternate;
+}
+
+@keyframes floor-in {
+  from { transform: translateY(var(--from, 100%)); }
+}
+.floor-in {
+  animation: floor-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(28px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise-in {
+    animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  /* Content settles in as it enters the screen. Browsers without scroll timelines simply show it. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise-in linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .floor-in {
+    animation: none;
   }
 }
 

@@ -1,6 +1,6 @@
 # DevFrame
 
-My personal portfolio: a fast, minimal site that presents my experience, skills and the products I have built as a Full Stack and Mobile Developer.
+My personal portfolio, built as an elevator ride: every section is a floor, and the doors close on the first screen and open on my work.
 
 ![DevFrame preview](docs/preview.png)
 
@@ -10,17 +10,16 @@ My personal portfolio: a fast, minimal site that presents my experience, skills 
 
 ## Highlights
 
-- **Built for hiring teams.** A clear structure: experience, expertise, selected work and contact.
-- **Case study of Antoja**, a three-app Flutter food delivery platform, with real screenshots of each app.
-- **Light and dark themes** that follow the system by default, remember the visitor's choice and never flash the wrong theme on load.
-- **Motion with restraint.** Scroll reveals and small hover interactions with Framer Motion, all disabled for visitors who prefer reduced motion.
-- **Responsive** from small phones to wide desktops.
-- **Share-ready.** A cover image for link previews is generated at build time with Open Graph and Twitter metadata.
-- **Accessible details:** semantic markup, visible focus states and descriptive alt text.
+- **A portrait taken apart.** The empty elevator, my name and my figure are three separate layers, so the name stands behind me and the cabin has depth.
+- **A scroll-driven ride.** The steel doors close and open with the scroll, forwards and backwards, and the display in the navbar shows the current floor.
+- **Antoja, twice.** One section for the three Flutter apps and another for its website, with whole-page captures of its seasonal editions.
+- **English and Spanish**, and light and dark themes that never flash the wrong one on load.
+- **Accessible motion.** With reduced motion there are no doors, no autoplay and no parallax; the content is the same.
+- **Share-ready.** The cover image for link previews is generated at build time.
 
 ## Tech stack
 
-Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Framer Motion · Lucide icons · DM Sans and DM Mono · deployed on Vercel
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Lucide icons · Archivo variable font · deployed on Vercel
 
 ## Getting started
 
@@ -53,20 +52,23 @@ Open [http://localhost:3000](http://localhost:3000).
 ```text
 src/
   app/
-    layout.tsx             Fonts, metadata and theme initialization
-    globals.css            Design tokens (light and dark) and base styles
+    layout.tsx             Font, metadata, theme and intro initialization
+    globals.css            Design tokens, steel doors and motion
     opengraph-image.tsx    Link preview image, generated at build time
   components/
-    sections/              Navbar, Hero, Experience, Expertise, Work, Footer
-    ui/                    Reveal, SectionHeader, ThemeToggle, AppPhones, Gengar
-assets/                    Fonts and photo used to render the link preview image
+    sections/              LogoIntro, Navbar, ElevatorRide and one file per floor
+    ui/                    ElevatorDoors, CurvedTicker, RollingText, toggles, Gengar
+  lib/
+    floors.ts              The floors: ids, numbers and names, used by the navbar
+    i18n.tsx               English and Spanish
+assets/                    Original portrait, fonts and images for the link preview
 public/                    Images served by the site
 docs/                      Preview image used in this README
 ```
 
 ## Design notes
 
-The palette is warm paper, ink and a single deep purple accent, defined as CSS variables in `globals.css` so both themes stay consistent. Headlines use a tight, large type scale and rely on whitespace and thin rules rather than cards or shadows.
+Everything starts from the portrait, taken in an elevator with a cyan light on one side and a violet one on the other. Steel, cyan and violet are the site's own palette; each project then brings its own brand color to its floor. A single variable typeface, Archivo, goes from a tall, narrow display cut to normal text through its width axis.
 
 ## Author
 

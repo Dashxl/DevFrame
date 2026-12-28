@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useSyncExternalStore, type ReactNode } from "react";
 
 export type Lang = "en" | "es";
 
@@ -19,26 +19,38 @@ const LanguageContext = createContext<LanguageContextValue>({
   t: (en) => en,
 });
 
-// English is always the default; a saved choice is applied after the first render so the markup matches the server.
-export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-  const [lang, setLangState] = useState<Lang>("en");
+// The choice made in this visit, for when storage is blocked. Undefined until the visitor picks one.
+let chosen: Lang | undefined;
+const listeners = new Set<() => void>();
 
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved === "es" || saved === "en") setLangState(saved);
-    } catch {}
-  }, []);
+const subscribe = (notify: () => void) => {
+  listeners.add(notify);
+  return () => {
+    listeners.delete(notify);
+  };
+};
+const readLang = (): Lang => {
+  if (chosen) return chosen;
+  try {
+    if (localStorage.getItem(STORAGE_KEY) === "es") return "es";
+  } catch {}
+  return "en";
+};
+
+// English is always the default; a saved choice is applied right after hydration so the markup matches the server.
+export const LanguageProvider = ({ children }: { children: ReactNode }) => {
+  const lang = useSyncExternalStore<Lang>(subscribe, readLang, () => "en");
 
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
 
   const setLang = useCallback((next: Lang) => {
-    setLangState(next);
+    chosen = next;
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {}
+    listeners.forEach((notify) => notify());
   }, []);
 
   const value = useMemo<LanguageContextValue>(
