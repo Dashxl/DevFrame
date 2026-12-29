@@ -149,13 +149,118 @@
   box-shadow: inset 1px 0 0 rgb(0 0 0 / 0.7), inset 14px 0 24px -14px rgb(0 0 0 / 0.75);
 }
 
-/* The long captures travel inside their frame: from the top of the page to its footer, and back. */
-@keyframes page-tour {
-  0%, 3% { transform: translateY(0); }
-  97%, 100% { transform: translateY(calc(-100% + 100cqh)); }
+/*
+  Antoja's phones, tossed on the table like cards. Each slot is a place in the deck (x and y in % of it), an angle and a
+  size; the front one is slot 0. A hand that is not dealt waits piled up in the middle, invisible.
+*/
+.deck {
+  --phone: 62cqw;
+  position: relative;
+  container-type: size;
+  height: min(132vw, 46rem);
+  touch-action: pan-y;
 }
-.page-tour {
-  animation: page-tour 60s linear infinite alternate;
+.deck-burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 165cqw;
+  max-width: none;
+  translate: -50% -50%;
+}
+.deck-hand {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s, visibility 0s 0.25s;
+}
+.deck-hand[data-dealt] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.2s;
+}
+.deck-phone {
+  --x: 50;
+  --y: 50;
+  --turn: 0deg;
+  --yaw: 0deg;
+  --size: 1;
+  --depth: 6;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: min(var(--phone), 46cqh);
+  cursor: pointer;
+  transform: translate(calc(50cqw - 50%), calc(56cqh - 50%)) perspective(1400px) rotate(-3deg) rotateY(0deg) scale(0.7);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.deck-hand[data-dealt] .deck-phone {
+  transform: translate(calc(var(--x) * 1cqw - 50%), calc(var(--y) * 1cqh - 50%)) perspective(1400px) rotate(var(--turn))
+    rotateY(var(--yaw)) scale(var(--size));
+}
+.deck-phone[data-slot="0"] { --y: 49; --turn: -4deg; --yaw: 7deg; --depth: 14; z-index: 3; }
+.deck-phone[data-slot="1"] { --x: 91; --y: 43; --turn: 9deg; --yaw: -14deg; --size: 0.76; --depth: 8; z-index: 2; transition-delay: 0.05s; }
+.deck-phone[data-slot="2"] { --x: 9; --y: 58; --turn: -13deg; --yaw: 14deg; --size: 0.7; --depth: 4; z-index: 1; transition-delay: 0.1s; }
+.deck-phone:focus-visible {
+  outline: none;
+}
+.deck-phone:focus-visible .deck-label {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.deck-lean {
+  display: block;
+  transform: translate(calc(var(--lean-x, 0) * var(--depth) * 1px), calc(var(--lean-y, 0) * var(--depth) * 1px));
+  transition: transform 0.35s ease-out;
+}
+/* Follows the outline of the phone inside its image, which has a transparent margin. */
+.deck-shadow {
+  position: absolute;
+  inset: 1% 7% 4%;
+  border-radius: 13% / 6.5%;
+  box-shadow: 0 26px 50px 4px rgb(60 8 2 / 0.6);
+}
+/* A sticker that keeps its size whatever the size of its phone. */
+.deck-label {
+  position: absolute;
+  left: 50%;
+  bottom: 9%;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-noche);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px -8px rgb(60 8 2 / 0.7);
+  transform: translateX(-50%) rotate(7deg) scale(calc(1 / var(--size)));
+  transition: background-color 0.3s, opacity 0.3s;
+}
+.deck-phone[data-slot="0"] .deck-label {
+  background: var(--color-maiz);
+}
+
+@media (max-width: 47.99rem) {
+  .deck-phone:not([data-slot="0"]) .deck-label {
+    opacity: 0;
+  }
+}
+@media (min-width: 48rem) {
+  .deck {
+    --phone: 41cqw;
+    height: auto;
+    aspect-ratio: 1.12;
+  }
+  .deck-burst {
+    left: 54%;
+    width: 104cqw;
+  }
+  .deck-phone[data-slot="0"] { --x: 27; --y: 50; --turn: -6deg; --yaw: 9deg; }
+  .deck-phone[data-slot="1"] { --x: 61; --y: 42; --turn: 6deg; --yaw: -10deg; --size: 0.82; }
+  .deck-phone[data-slot="2"] { --x: 85; --y: 63; --turn: 15deg; --yaw: -16deg; --size: 0.68; }
+  .deck-phone[data-slot="2"] .deck-label { left: 58%; bottom: 3%; }
 }
 
 @keyframes floor-in {
@@ -169,12 +274,22 @@
   from { opacity: 0; transform: translateY(28px); }
 }
 
+@keyframes burst-turn {
+  from { rotate: -30deg; }
+  to { rotate: 30deg; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .rise-in {
     animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
   /* Content settles in as it enters the screen. Browsers without scroll timelines simply show it. */
   @supports (animation-timeline: view()) {
+    /* The firework turns with the scroll. */
+    .deck-burst {
+      animation: burst-turn linear both;
+      animation-timeline: view();
+    }
     .reveal {
       animation: rise-in linear backwards;
       animation-timeline: view();
@@ -189,6 +304,13 @@
   }
   .floor-in {
     animation: none;
+  }
+  .deck-phone,
+  .deck-lean {
+    transition: none;
+  }
+  .deck-lean {
+    transform: none;
   }
 }
 

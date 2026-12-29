@@ -1,58 +1,22 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Pause, Play } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { LiveSite } from "@/components/ui/LiveSite";
 import { useLang } from "@/lib/i18n";
-import { cn } from "@/lib/utils";
 
 const URL = "https://antoja.com.mx";
 
-// Real captures of the site, whole page, at 1200px wide.
-const editions = [
-  { id: "todo-el-ano", height: 9166 },
-  { id: "navidad", height: 7147 },
-  { id: "ano-nuevo", height: 9887 },
-] as const;
-
 export const AntojaWeb = () => {
   const { t } = useLang();
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [inView, setInView] = useState(false);
-  const frameRef = useRef<HTMLDivElement>(null);
 
-  // The tour only runs while the frame is on screen, and it starts paused for those who prefer less motion.
-  useEffect(() => {
-    const frame = frameRef.current;
-    if (!frame) return;
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.35 });
-    observer.observe(frame);
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setPaused(reduced.matches);
-    sync();
-    reduced.addEventListener("change", sync);
-    return () => {
-      observer.disconnect();
-      reduced.removeEventListener("change", sync);
-    };
-  }, []);
-
-  const labels = [
-    t("All year round", "Todo el año"),
-    t("Christmas 2026", "Navidad 2026"),
-    t("New Year 2027", "Año Nuevo 2027"),
+  const seasons = [
+    { src: "/antoja-web/todo-el-ano.webp", label: t("All year round", "Todo el año") },
+    { src: "/antoja-web/navidad.webp", label: t("Christmas 2026", "Navidad 2026") },
+    { src: "/antoja-web/ano-nuevo.webp", label: t("New Year 2027", "Año Nuevo 2027") },
   ];
-  const edition = editions[active];
 
   const details = [
-    {
-      title: t("It dresses for the season", "Se viste de temporada"),
-      desc: t(
-        "Snow and string lights in December; papel picado, fireworks and a countdown for New Year.",
-        "Nieve y luces en diciembre; papel picado, fuegos artificiales y cuenta regresiva para Año Nuevo."
-      ),
-    },
     {
       title: t("It signs up restaurants", "Da de alta negocios"),
       desc: t(
@@ -91,72 +55,49 @@ export const AntojaWeb = () => {
           </a>
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 md:mt-16">
-          <div role="tablist" aria-label={t("Editions of the site", "Ediciones del sitio")} className="flex flex-wrap gap-2">
-            {labels.map((label, i) => (
-              <button
-                key={label}
-                type="button"
-                role="tab"
-                aria-selected={i === active}
-                aria-controls="antoja-web-panel"
-                onClick={() => setActive(i)}
-                className={cn(
-                  "h-11 rounded-full px-5 font-semibold transition-colors",
-                  i === active ? "bg-noche text-white" : "bg-noche/10 hover:bg-noche/20"
-                )}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          <button
-            type="button"
-            onClick={() => setPaused((value) => !value)}
-            className="inline-flex h-11 items-center gap-2 font-semibold"
-          >
-            {paused ? <Play size={18} aria-hidden /> : <Pause size={18} aria-hidden />}
-            {paused ? t("Tour the page", "Recorrer la página") : t("Pause the tour", "Pausar el recorrido")}
-          </button>
-        </div>
-
-        <div id="antoja-web-panel" role="tabpanel" aria-label={labels[active]} className="relative mt-5 md:pr-[9vw]">
-          <div className="overflow-hidden rounded-xl bg-noche shadow-[0_30px_70px_-20px_rgb(29_10_18/0.55)] md:rounded-2xl">
-            <div className="flex h-9 items-center gap-1.5 px-4 md:h-11" aria-hidden>
-              <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
-              <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
-              <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
-              <span className="ml-3 text-sm font-medium text-white/75">antoja.com.mx</span>
-            </div>
-            <div ref={frameRef} className="relative aspect-[4/3] overflow-hidden [container-type:size] md:aspect-[16/9]">
-              {/* Served as is: the optimizer would shrink a capture this tall. */}
-              <Image
-                key={edition.id}
-                src={`/antoja-web/${edition.id}-desk.webp`}
-                alt={t(
-                  `The whole antoja.com.mx page, ${labels[active]} edition`,
-                  `La página completa de antoja.com.mx, edición ${labels[active]}`
-                )}
-                width={1200}
-                height={edition.height}
-                unoptimized
-                className="page-tour h-auto w-full"
-                style={{ animationPlayState: paused || !inView ? "paused" : "running" }}
-              />
-            </div>
-          </div>
-          <Image
-            key={`${edition.id}-mob`}
-            src={`/antoja-web/${edition.id}-mob.webp`}
-            alt={t("The same page on a phone", "La misma página en el celular")}
-            width={500}
-            height={1082}
-            sizes="(min-width: 768px) 17vw, 34vw"
-            className="absolute -bottom-10 right-3 h-auto w-[27%] rounded-[1.1rem] border-4 border-noche shadow-[0_24px_50px_-12px_rgb(29_10_18/0.6)] md:-bottom-14 md:right-0 md:w-[17%] md:rounded-[1.75rem] md:border-[7px]"
+        <div className="mt-12 flex gap-[1.6vw] md:mt-16">
+          <LiveSite
+            url={URL}
+            host="antoja.com.mx"
+            title={t("antoja.com.mx, live", "antoja.com.mx, en vivo")}
+            layoutWidth={1280}
+            className="hidden aspect-[1.5] min-w-0 flex-1 md:flex"
+          />
+          <LiveSite
+            url={URL}
+            host="antoja.com.mx"
+            title={t("antoja.com.mx on a phone, live", "antoja.com.mx en el celular, en vivo")}
+            layoutWidth={375}
+            className="h-[78svh] w-full md:h-auto md:w-[22%]"
           />
         </div>
 
-        <ul className="reveal mt-24 grid gap-8 md:mt-32 md:grid-cols-3 md:gap-12">
+        <div className="mt-20 grid gap-x-12 gap-y-4 md:mt-28 md:grid-cols-[1fr_1.35fr] md:items-end">
+          <h3 className="display text-4xl md:text-6xl">{t("It dresses for the season", "Se viste de temporada")}</h3>
+          <p className="max-w-xl text-pretty text-lg leading-snug">
+            {t(
+              "Snow and string lights in December; papel picado, fireworks and a countdown for New Year.",
+              "Nieve y luces en diciembre; papel picado, fuegos artificiales y cuenta regresiva para Año Nuevo."
+            )}
+          </p>
+        </div>
+        <ul className="no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 md:mx-0 md:mt-10 md:grid md:grid-cols-3 md:gap-[1.6vw] md:overflow-visible md:px-0">
+          {seasons.map((season) => (
+            <li key={season.src} className="w-[80vw] shrink-0 snap-center md:w-auto">
+              <Image
+                src={season.src}
+                alt={t(`antoja.com.mx, ${season.label} edition`, `antoja.com.mx, edición ${season.label}`)}
+                width={1200}
+                height={750}
+                sizes="(min-width: 768px) 32vw, 80vw"
+                className="h-auto w-full rounded-xl"
+              />
+              <p className="mt-3 font-semibold">{season.label}</p>
+            </li>
+          ))}
+        </ul>
+
+        <ul className="reveal mt-16 grid gap-8 md:mt-24 md:grid-cols-2 md:gap-12">
           {details.map((item) => (
             <li key={item.title}>
               <h3 className="display text-3xl">{item.title}</h3>

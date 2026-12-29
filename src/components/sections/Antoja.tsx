@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { PhoneDeck } from "@/components/ui/PhoneDeck";
 import { useLang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -20,6 +20,7 @@ const STORES = {
 export const Antoja = () => {
   const { t } = useLang();
   const [active, setActive] = useState(0);
+  const [front, setFront] = useState(0);
 
   const apps = [
     {
@@ -142,9 +143,9 @@ export const Antoja = () => {
   const app = apps[active];
 
   return (
-    <section aria-label={t("The three Antoja apps", "Las tres apps de Antoja")} className="bg-chile px-5 pb-20 pt-16 text-white md:px-[2.4vw] md:pb-28 md:pt-24">
+    <section aria-label={t("The three Antoja apps", "Las tres apps de Antoja")} className="overflow-x-clip bg-chile px-5 pb-20 pt-16 text-white md:px-[2.4vw] md:pb-28 md:pt-24">
       <div className="mx-auto max-w-[88rem]">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-10">
           <div className="lg:self-center">
             <div role="tablist" aria-label={t("Antoja apps", "Apps de Antoja")} className="flex flex-col items-start gap-1">
               {apps.map((item, i) => (
@@ -155,7 +156,10 @@ export const Antoja = () => {
                   id={`antoja-tab-${i}`}
                   aria-selected={i === active}
                   aria-controls="antoja-panel"
-                  onClick={() => setActive(i)}
+                  onClick={() => {
+                    setActive(i);
+                    setFront(0);
+                  }}
                   className={cn(
                     "display py-1 text-left text-[clamp(2.4rem,5.4vw,5.25rem)] transition-colors duration-300",
                     i === active ? "text-maiz" : "text-white/65 hover:text-white"
@@ -186,30 +190,8 @@ export const Antoja = () => {
             </div>
           </div>
 
-          <div
-            id="antoja-panel"
-            role="tabpanel"
-            aria-labelledby={`antoja-tab-${active}`}
-            tabIndex={0}
-            className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0"
-          >
-            {app.screens.map((screen, i) => (
-              <figure
-                key={screen.src}
-                className="rise-in w-[64vw] max-w-[17rem] shrink-0 snap-center md:w-auto md:max-w-none md:shrink"
-                style={{ animationDelay: `${i * 70}ms` }}
-              >
-                <Image
-                  src={screen.src}
-                  alt={screen.alt}
-                  width={582}
-                  height={1130}
-                  sizes="(min-width: 1024px) 19vw, (min-width: 768px) 30vw, 64vw"
-                  className="h-auto w-full"
-                />
-                <figcaption className="mt-3 text-center font-semibold">{screen.caption}</figcaption>
-              </figure>
-            ))}
+          <div id="antoja-panel" role="tabpanel" aria-labelledby={`antoja-tab-${active}`} className="-mx-5 md:mx-0">
+            <PhoneDeck hands={apps.map((item) => item.screens)} active={active} front={front} onFront={setFront} />
           </div>
         </div>
 

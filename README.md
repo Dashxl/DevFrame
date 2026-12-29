@@ -12,7 +12,7 @@ My personal portfolio, built as an elevator ride: every section is a floor, and 
 
 - **A portrait taken apart.** The empty elevator, my name and my figure are three separate layers, so the name stands behind me and the cabin has depth.
 - **A scroll-driven ride.** The steel doors close and open with the scroll, forwards and backwards, and the display in the navbar shows the current floor.
-- **Antoja, twice.** One section for the three Flutter apps and another for its website, with whole-page captures of its seasonal editions.
+- **Antoja, twice.** One section for the three Flutter apps, dealt like a hand of cards, and another for its website, running live inside the page.
 - **English and Spanish**, and light and dark themes that never flash the wrong one on load.
 - **Accessible motion.** With reduced motion there are no doors, no autoplay and no parallax; the content is the same.
 - **Share-ready.** The cover image for link previews is generated at build time.
