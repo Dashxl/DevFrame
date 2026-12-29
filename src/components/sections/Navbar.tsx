@@ -67,7 +67,7 @@ export const Navbar = () => {
         className="mx-auto max-w-[68rem] rounded-[1.75rem] bg-steel-950/90 text-white shadow-[0_8px_30px_rgb(0_0_0/0.25)] ring-1 ring-white/12 backdrop-blur-md"
       >
         <div className="flex h-14 items-center gap-3 pl-2 pr-2">
-          {/* The elevator display. It doubles as the way back to the top. */}
+          {/* The elevator display: which section this is, and the way it is moving. It doubles as the way back to the top. */}
           <a
             href="#top"
             onClick={() => setOpen(false)}
@@ -77,11 +77,10 @@ export const Navbar = () => {
             <Arrow size={16} strokeWidth={3} aria-hidden className="shrink-0 text-violet" />
             <span
               key={floor.id}
-              className="flex min-w-0 items-baseline gap-2 overflow-hidden"
+              className="flex min-w-0 overflow-hidden"
               style={{ "--from": goingUp ? "-100%" : "100%" } as React.CSSProperties}
             >
-              <span className="floor-in display text-2xl leading-10 text-cyan">{t(floor.number.en, floor.number.es)}</span>
-              <span className="floor-in truncate text-sm font-semibold">{t(floor.name.en, floor.name.es)}</span>
+              <span className="floor-in truncate font-semibold leading-10">{t(floor.name.en, floor.name.es)}</span>
             </span>
           </a>
 
@@ -118,8 +117,7 @@ export const Navbar = () => {
           </div>
         </div>
 
-        {/* On small screens the menu is the button panel of the elevator. */}
-        {open && (
+                {open && (
           <div id="mobile-menu" className="max-h-[calc(100svh-6rem)] overflow-y-auto px-3 pb-4 pt-1 lg:hidden">
           <ul>
             {navFloors.map((item) => (
@@ -127,17 +125,13 @@ export const Navbar = () => {
                 <a
                   href={`#${item.id}`}
                   onClick={() => setOpen(false)}
-                  className="flex items-center gap-4 rounded-2xl p-2 active:bg-white/10"
+                  aria-current={item.id === floor.id ? "location" : undefined}
+                  className={cn(
+                    "display block rounded-2xl px-3 py-2.5 text-4xl active:bg-white/10",
+                    item.id === floor.id && "text-cyan"
+                  )}
                 >
-                  <span
-                    className={cn(
-                      "display grid h-12 w-12 shrink-0 place-items-center rounded-full text-2xl ring-2",
-                      item.id === floor.id ? "text-cyan ring-cyan" : "text-white ring-white/25"
-                    )}
-                  >
-                    {t(item.number.en, item.number.es)}
-                  </span>
-                  <span className="display text-3xl">{t(item.name.en, item.name.es)}</span>
+                  {t(item.name.en, item.name.es)}
                 </a>
               </li>
             ))}

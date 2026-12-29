@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { Burst } from "@/components/ui/Burst";
 import { PhoneDeck } from "@/components/ui/PhoneDeck";
 import { useLang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -191,7 +192,15 @@ export const Antoja = () => {
           </div>
 
           <div id="antoja-panel" role="tabpanel" aria-labelledby={`antoja-tab-${active}`} className="-mx-5 md:mx-0">
-            <PhoneDeck hands={apps.map((item) => item.screens)} active={active} front={front} onFront={setFront} />
+            <PhoneDeck
+              layout="toss"
+              backdrop={<Burst rays="#e63a27" dots="#f6b93b" className="deck-burst" />}
+              size={{ width: 582, height: 1130 }}
+              hands={apps.map((item) => item.screens)}
+              active={active}
+              front={front}
+              onFront={setFront}
+            />
           </div>
         </div>
 

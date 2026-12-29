@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import { BrandPhone } from "@/components/ui/BrandPhone";
 import { LiveSite } from "@/components/ui/LiveSite";
 import { useLang } from "@/lib/i18n";
 
@@ -56,19 +56,14 @@ export const AntojaWeb = () => {
             title={t("antoja.com.mx, live", "antoja.com.mx, en vivo")}
             className="h-[78svh] md:aspect-[1.5] md:h-auto"
           />
-          {/* Only a picture: on a real phone, the live frame above already shows the phone version. */}
-          <div className="web-phone pointer-events-none absolute -bottom-[7%] right-0 hidden w-[18%] rotate-[5deg] md:block">
-            <div className="web-phone-screen">
-              <span aria-hidden className="web-phone-island" />
-              <Image
-                src="/antoja-web/phone.webp"
-                alt={t("The same page on a phone", "La misma página en el celular")}
-                width={500}
-                height={1082}
-                sizes="18vw"
-                className="h-auto w-full"
-              />
-            </div>
+          {/* Only a drawing: on a real phone, the live frame above already shows the phone version. */}
+          <div className="pointer-events-none absolute -bottom-[8%] right-[1%] hidden w-[19%] md:block">
+            <BrandPhone
+              label={t("Illustration of a phone with the Antoja logo", "Ilustración de un celular con el logo de Antoja")}
+              line={t("To your door!", "¡Hasta tu puerta!")}
+              badge={{ big: "0%", small: t("commission", "comisión") }}
+              tag={t("7 km around", "7 km a la redonda")}
+            />
           </div>
         </div>
 

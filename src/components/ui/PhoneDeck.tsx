@@ -1,12 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { Burst } from "@/components/ui/Burst";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 type Screen = { src: string; alt: string; caption: string };
 
 type Props = {
+  /** "toss": cards on a table. "arc": a carousel, with the side phones turned toward the middle. */
+  layout: "toss" | "arc";
+  /** What the phones stand on, behind them. */
+  backdrop: ReactNode;
+  /** Pixel size of the images. */
+  size: { width: number; height: number };
   /** One hand of screens per app. All of them stay mounted, so changing app never waits for an image. */
   hands: Screen[][];
   active: number;
@@ -15,13 +21,14 @@ type Props = {
   onFront: (index: number) => void;
 };
 
-// Phones tossed on the table like cards. Changing app gathers the hand and deals the next one; tapping a phone at the
+// A hand of phones. Changing app gathers the hand and deals the next one; tapping a phone at the
 // back brings it to the front. Where each slot sits, and how it moves, lives in globals.css (.deck).
-export const PhoneDeck = ({ hands, active, front, onFront }: Props) => {
+export const PhoneDeck = ({ layout, backdrop, size, hands, active, front, onFront }: Props) => {
   const deckRef = useRef<HTMLDivElement>(null);
   const touchX = useRef<number | null>(null);
   const swiped = useRef(false);
   const [dealt, setDealt] = useState(false);
+  const [live, setLive] = useState(false);
 
   // The first hand is dealt when the deck comes on screen.
   useEffect(() => {
@@ -29,11 +36,11 @@ export const PhoneDeck = ({ hands, active, front, onFront }: Props) => {
     if (!deck) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
-        setDealt(true);
-        observer.disconnect();
+        // Whatever keeps moving in the backdrop rests while it is off screen.
+        setLive(entry.isIntersecting);
+        if (entry.intersectionRatio >= 0.3) setDealt(true);
       },
-      { threshold: 0.3 }
+      { threshold: [0, 0.3] }
     );
     observer.observe(deck);
     return () => observer.disconnect();
@@ -47,7 +54,9 @@ export const PhoneDeck = ({ hands, active, front, onFront }: Props) => {
   return (
     <div
       ref={deckRef}
-      className="deck"
+      className={cn("deck", layout === "arc" ? "deck-arc" : "deck-toss")}
+      data-dealt={dealt || undefined}
+      data-live={live || undefined}
       onPointerMove={(e) => {
         if (e.pointerType !== "mouse") return;
         const box = e.currentTarget.getBoundingClientRect();
@@ -68,7 +77,7 @@ export const PhoneDeck = ({ hands, active, front, onFront }: Props) => {
         onFront((front + (moved < 0 ? 1 : count - 1)) % count);
       }}
     >
-      <Burst rays="#e63a27" dots="#f6b93b" className="deck-burst" />
+      {backdrop}
       {hands.map((screens, hand) => (
         <div key={hand} className="deck-hand" data-dealt={(dealt && hand === active) || undefined}>
           {screens.map((screen, i) => {
@@ -94,8 +103,8 @@ export const PhoneDeck = ({ hands, active, front, onFront }: Props) => {
                   <Image
                     src={screen.src}
                     alt={screen.alt}
-                    width={582}
-                    height={1130}
+                    width={size.width}
+                    height={size.height}
                     sizes="(min-width: 1024px) 24vw, (min-width: 768px) 38vw, 60vw"
                     draggable={false}
                     className="relative h-auto w-full"

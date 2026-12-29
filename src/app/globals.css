@@ -248,7 +248,7 @@
   }
 }
 @media (min-width: 48rem) {
-  .deck {
+  .deck-toss {
     --phone: 41cqw;
     height: auto;
     aspect-ratio: 1.12;
@@ -263,29 +263,266 @@
   .deck-phone[data-slot="2"] .deck-label { left: 58%; bottom: 3%; }
 }
 
-/* The phone drawn next to Antoja's website. Everything is in % of its width, so it scales as one piece. */
-.web-phone {
-  container-type: inline-size;
+/*
+  CiviX's phones: a carousel over a city. The one in the middle faces you, and the other two turn toward it. The whole
+  stage leans with the mouse.
+*/
+.deck-arc {
+  height: min(150vw, 50rem);
+  background: radial-gradient(50% 55% at 50% 52%, rgb(52 104 150 / 0.5), transparent);
 }
-.web-phone-screen {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 9 / 19;
-  padding-top: 12cqw;
-  border: 3.6cqw solid #14070c;
-  border-radius: 17cqw;
-  background: var(--color-chile);
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.22), 0 30px 60px -14px rgb(29 10 18 / 0.7);
+.deck-arc .deck-phone {
+  perspective: 1200px;
 }
-.web-phone-island {
+.deck-arc .deck-phone[data-slot="0"] { --x: 50; --y: 46; --turn: 0deg; --yaw: 0deg; --depth: 10; }
+.deck-arc .deck-phone[data-slot="1"] { --x: 90; --y: 45; --turn: 2deg; --yaw: -38deg; --size: 0.8; --depth: -8; }
+.deck-arc .deck-phone[data-slot="2"] { --x: 10; --y: 45; --turn: -2deg; --yaw: 38deg; --size: 0.8; --depth: -8; }
+.deck-arc .deck-lean {
+  transform: translate(calc(var(--lean-x, 0) * var(--depth) * 1px), calc(var(--lean-y, 0) * var(--depth) * 1px))
+    rotateY(calc(var(--lean-x, 0) * 9deg)) rotateX(calc(var(--lean-y, 0) * -5deg));
+}
+.deck-arc .deck-shadow {
+  inset: 1% 6% 5.6%;
+  box-shadow: 0 30px 60px 6px rgb(0 0 0 / 0.75), 0 0 0 1px rgb(255 255 255 / 0.16);
+}
+.deck-arc .deck-label {
+  transform: translateX(-50%) scale(calc(1 / var(--size)));
+  bottom: 0;
+}
+.deck-arc .deck-phone[data-slot="0"] .deck-label {
+  background: var(--color-lima);
+}
+@media (min-width: 48rem) {
+  .deck-arc {
+    --phone: 25cqw;
+    height: min(62vw, 52rem);
+  }
+  .deck-arc .deck-phone { width: min(var(--phone), 43cqh); }
+  .deck-arc .deck-phone[data-slot="1"] { --x: 77; --size: 0.88; --yaw: -34deg; }
+  .deck-arc .deck-phone[data-slot="2"] { --x: 23; --size: 0.88; --yaw: 34deg; }
+  .deck-arc .deck-phone[data-slot="2"] .deck-label { left: 50%; }
+  .deck-arc .deck-phone:not([data-slot="0"]) .deck-label { bottom: 10%; }
+}
+
+.city {
   position: absolute;
   left: 50%;
-  top: 3.6cqw;
+  top: 68%;
+  width: max(112cqw, 62rem);
+  aspect-ratio: 1000 / 640;
+  translate: -50% -50%;
+  perspective: 1100px;
+}
+.city-plane {
+  position: absolute;
+  inset: 0;
+  transform: rotateX(64deg) rotateZ(-8deg);
+  transform-style: preserve-3d;
+}
+.city-map {
+  width: 100%;
+  height: 100%;
+  mask-image: radial-gradient(closest-side, #000 45%, transparent 98%);
+}
+.city-report {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+.city-ring {
+  position: absolute;
+  left: -34px;
+  top: -34px;
+  width: 68px;
+  height: 68px;
+  border: 4px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.5;
+  scale: 0.5;
+}
+/* Stands up from the map, and grows when the phones are dealt. */
+.city-column {
+  position: absolute;
+  left: -6px;
+  bottom: 0;
+  width: 12px;
+  height: calc(var(--height) * 1.5);
+  border-radius: 6px;
+  background: linear-gradient(to top, currentColor, transparent);
+  transform-origin: bottom;
+  transform: rotateX(-90deg) scaleY(0);
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) var(--wait);
+}
+.deck[data-dealt] .city-column {
+  transform: rotateX(-90deg) scaleY(1);
+}
+@keyframes city-ring {
+  from { scale: 0.15; opacity: 0.9; }
+  to { scale: 1.5; opacity: 0; }
+}
+
+/* Cipher AI: the window leans back, and the code floats in front of it. */
+.tilt {
+  perspective: 1500px;
+}
+.tilt-back {
+  transform: rotateX(calc(5deg + var(--lean-y, 0) * -3deg)) rotateY(calc(-13deg + var(--lean-x, 0) * 5deg)) rotateZ(1.5deg);
+  transition: transform 0.4s ease-out;
+}
+.tilt-front {
+  transform: translate(calc(var(--lean-x, 0) * 12px), calc(var(--lean-y, 0) * 10px));
+  transition: transform 0.4s ease-out;
+}
+@property --cut {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+.code-wipe {
+  transition: --cut 1.8s cubic-bezier(0.6, 0, 0.3, 1);
+}
+.code-wipe[data-following] {
+  transition-duration: 0.15s;
+}
+.code-before {
+  clip-path: inset(var(--cut) 0 0 0);
+}
+.code-after {
+  clip-path: inset(0 0 calc(100% - var(--cut)) 0);
+}
+.code-beam {
+  position: absolute;
+  inset-inline: 0;
+  top: var(--cut);
+  height: 3px;
+  margin-top: -1.5px;
+  background: var(--violet);
+  box-shadow: 0 0 26px 7px rgb(199 155 242 / 0.65);
+}
+.decode-letter {
+  position: relative;
+  display: inline-block;
+}
+.decode-letter[data-glyph]::after {
+  content: attr(data-glyph);
+  position: absolute;
+  inset: 0;
+  color: var(--accent);
+  text-align: center;
+}
+
+/* Painted on the elevator doors; the ride sets --spin. */
+.door-burst {
+  width: 100%;
+  rotate: var(--spin, 0deg);
+}
+
+/* The phone drawn next to Antoja's website. Everything is in % of its width, so it scales as one piece. */
+.brand-phone {
+  position: relative;
+  container-type: inline-size;
+  perspective: 900px;
+  font-weight: 700;
+}
+.brand-phone-body {
+  --edge: #3a1a26;
+  aspect-ratio: 9 / 18.6;
+  padding: 3.4cqw;
+  border-radius: 16cqw;
+  background: #14070c;
+  transform: rotateX(8deg) rotateY(-24deg) rotateZ(6deg);
+  /* The side of the phone, one step at a time, and the light on its rim. */
+  box-shadow:
+    inset 0 0 0 0.6cqw rgb(255 255 255 / 0.28),
+    -0.8cqw 0.2cqw 0 var(--edge), -1.6cqw 0.4cqw 0 var(--edge), -2.4cqw 0.6cqw 0 var(--edge),
+    -3.2cqw 0.8cqw 0 var(--edge), -4cqw 1cqw 0 #241019,
+    -10cqw 18cqw 26cqw -4cqw rgb(29 10 18 / 0.75);
+}
+.brand-phone-screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12.6cqw;
+  background: var(--color-chile);
+}
+.brand-phone-burst {
+  position: absolute;
+  left: 50%;
+  top: 41%;
+  width: 236cqw;
+  max-width: none;
+  translate: -50% -50%;
+}
+.brand-phone-bowl {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: 60cqw;
+  translate: -50% -56%;
+}
+.brand-phone-name {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 24cqw;
+  color: var(--color-maiz);
+  font-size: 36cqw;
+  text-align: center;
+}
+.brand-phone-line {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 9cqw;
+  color: #fff;
+  font-size: 7.4cqw;
+  text-align: center;
+}
+.brand-phone-island {
+  position: absolute;
+  left: 50%;
+  top: 3cqw;
   width: 27cqw;
   height: 7.6cqw;
   border-radius: 99px;
   background: #14070c;
   translate: -50% 0;
+}
+.brand-phone-badge {
+  position: absolute;
+  left: -25cqw;
+  top: 26%;
+  display: grid;
+  width: 42cqw;
+  height: 42cqw;
+  place-content: center;
+  border: 1.6cqw solid #fff;
+  border-radius: 50%;
+  background: #158052;
+  color: #fff;
+  font-size: 5.7cqw;
+  line-height: 1.1;
+  text-align: center;
+  rotate: -12deg;
+  box-shadow: 0 5cqw 10cqw -3cqw rgb(29 10 18 / 0.7);
+}
+.brand-phone-badge b {
+  font-size: 16cqw;
+  font-stretch: 75%;
+  font-weight: 900;
+  line-height: 0.95;
+}
+.brand-phone-tag {
+  position: absolute;
+  right: -9cqw;
+  top: 54%;
+  padding: 3cqw 6cqw;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--color-noche);
+  font-size: 7.4cqw;
+  white-space: nowrap;
+  rotate: 7deg;
+  box-shadow: 0 5cqw 10cqw -3cqw rgb(29 10 18 / 0.7);
 }
 
 @keyframes floor-in {
@@ -299,20 +536,60 @@
   from { opacity: 0; transform: translateY(28px); }
 }
 
+@keyframes city-turn {
+  from { transform: rotateX(64deg) rotateZ(-26deg); }
+  to { transform: rotateX(64deg) rotateZ(14deg); }
+}
+@keyframes phone-turn {
+  from { transform: rotateX(14deg) rotateY(-42deg) rotateZ(10deg); }
+  to { transform: rotateX(2deg) rotateY(-6deg) rotateZ(2deg); }
+}
+@keyframes sticker-drift {
+  from { translate: 0 14cqw; }
+  to { translate: 0 -14cqw; }
+}
+@keyframes steam {
+  50% { transform: translateY(-5px) scaleY(1.07); }
+}
 @keyframes burst-turn {
   from { rotate: -30deg; }
   to { rotate: 30deg; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .deck[data-live] .city-ring {
+    animation: city-ring 2.8s ease-out var(--beat) infinite;
+  }
+  .steam {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: steam 3.2s ease-in-out infinite;
+  }
+  .steam:nth-child(2) {
+    animation-delay: -1.1s;
+  }
   .rise-in {
     animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
   /* Content settles in as it enters the screen. Browsers without scroll timelines simply show it. */
   @supports (animation-timeline: view()) {
-    /* The firework turns with the scroll. */
-    .deck-burst {
+    /* The fireworks turn with the scroll, and so do the city and the drawn phone. */
+    .deck-burst,
+    .brand-phone-burst {
       animation: burst-turn linear both;
+      animation-timeline: view();
+    }
+    .city-plane {
+      animation: city-turn linear both;
+      animation-timeline: view();
+    }
+    .brand-phone-body {
+      animation: phone-turn linear both;
+      animation-timeline: view();
+    }
+    .brand-phone-badge,
+    .brand-phone-tag {
+      animation: sticker-drift linear both;
       animation-timeline: view();
     }
     .reveal {
@@ -331,11 +608,17 @@
     animation: none;
   }
   .deck-phone,
-  .deck-lean {
+  .deck-lean,
+  .city-column,
+  .code-wipe {
     transition: none;
   }
-  .deck-lean {
+  .deck-lean,
+  .tilt-front {
     transform: none;
+  }
+  .tilt-back {
+    transform: rotateX(5deg) rotateY(-13deg) rotateZ(1.5deg);
   }
 }
 

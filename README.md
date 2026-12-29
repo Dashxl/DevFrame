@@ -11,8 +11,9 @@ My personal portfolio, built as an elevator ride: every section is a floor, and 
 ## Highlights
 
 - **A portrait taken apart.** The empty elevator, my name and my figure are three separate layers, so the name stands behind me and the cabin has depth.
-- **A scroll-driven ride.** The steel doors close and open with the scroll, forwards and backwards, and the display in the navbar shows the current floor.
+- **A scroll-driven ride.** The steel doors close and open with the scroll, forwards and backwards, and the display in the navbar shows the current section.
 - **Antoja, twice.** One section for the three Flutter apps, dealt like a hand of cards, and another for its website, running live inside the page.
+- **CiviX over its city, Cipher AI at work.** Phones stand on a 3D map with a column of light per report, and a beam turns old code into its cleaned version.
 - **English and Spanish**, and light and dark themes that never flash the wrong one on load.
 - **Accessible motion.** With reduced motion there are no doors, no autoplay and no parallax; the content is the same.
 - **Share-ready.** The cover image for link previews is generated at build time.
@@ -56,10 +57,10 @@ src/
     globals.css            Design tokens, steel doors and motion
     opengraph-image.tsx    Link preview image, generated at build time
   components/
-    sections/              LogoIntro, Navbar, ElevatorRide and one file per floor
-    ui/                    ElevatorDoors, CurvedTicker, RollingText, toggles, Gengar
+    sections/              LogoIntro, Navbar, ElevatorRide and one file per section
+    ui/                    ElevatorDoors, PhoneDeck, LiveSite, CityPlane, CodeWipe, CurvedTicker, RollingText, toggles, Gengar
   lib/
-    floors.ts              The floors: ids, numbers and names, used by the navbar
+    floors.ts              The floors: ids and names, used by the navbar
     i18n.tsx               English and Spanish
 assets/                    Original portrait, fonts and images for the link preview
 public/                    Images served by the site

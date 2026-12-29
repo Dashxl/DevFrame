@@ -1,21 +1,15 @@
 "use client";
 
-import Image from "next/image";
+import { useState } from "react";
+import { CityPlane } from "@/components/ui/CityPlane";
+import { PhoneDeck } from "@/components/ui/PhoneDeck";
 import { useLang } from "@/lib/i18n";
 
 export const Civix = () => {
   const { t } = useLang();
+  const [front, setFront] = useState(0);
 
   const phones = [
-    {
-      src: "/civix/civix-citizen-home-phone.webp",
-      caption: t("Your neighborhood's risk, today", "El riesgo de tu colonia, hoy"),
-      alt: t(
-        "CiviX citizen app home showing the neighborhood risk index, the zone card and nearby reports with their risk",
-        "Inicio de la app ciudadana de CiviX con el índice de riesgo de la colonia, la tarjeta de la zona y los reportes cercanos con su riesgo"
-      ),
-      className: "md:mt-28",
-    },
     {
       src: "/civix/civix-citizen-map-phone.webp",
       caption: t("Heat map of the city", "Mapa de calor de la ciudad"),
@@ -23,7 +17,6 @@ export const Civix = () => {
         "CiviX dark map of Tepic with reports as points on a risk heat map, zone indexes and category filters",
         "Mapa oscuro de CiviX de Tepic con los reportes como puntos sobre un mapa de calor de riesgo, índices por zona y filtros por categoría"
       ),
-      className: "",
     },
     {
       src: "/civix/civix-citizen-report-phone.webp",
@@ -32,7 +25,14 @@ export const Civix = () => {
         "CiviX report confirmation screen with the automatic risk analysis showing the estimated level and its confidence",
         "Pantalla de confirmación de un reporte en CiviX con el análisis automático de riesgo, el nivel estimado y su confianza"
       ),
-      className: "md:mt-28",
+    },
+    {
+      src: "/civix/civix-citizen-home-phone.webp",
+      caption: t("Your neighborhood's risk, today", "El riesgo de tu colonia, hoy"),
+      alt: t(
+        "CiviX citizen app home showing the neighborhood risk index, the zone card and nearby reports with their risk",
+        "Inicio de la app ciudadana de CiviX con el índice de riesgo de la colonia, la tarjeta de la zona y los reportes cercanos con su riesgo"
+      ),
     },
   ];
 
@@ -72,23 +72,19 @@ export const Civix = () => {
           </div>
         </div>
 
-        <div className="no-scrollbar -mx-5 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 md:mx-auto md:mt-16 md:grid md:max-w-5xl md:grid-cols-3 md:gap-10 md:overflow-visible md:px-0">
-          {phones.map((phone) => (
-            <figure key={phone.src} className={`reveal w-[64vw] max-w-[17rem] shrink-0 snap-center md:w-auto md:max-w-none md:shrink ${phone.className}`}>
-              <Image
-                src={phone.src}
-                alt={phone.alt}
-                width={639}
-                height={1248}
-                sizes="(min-width: 768px) 28vw, 64vw"
-                className="h-auto w-full"
-              />
-              <figcaption className="mt-1 text-center font-semibold">{phone.caption}</figcaption>
-            </figure>
-          ))}
+        <div className="-mx-5 mt-6 md:-mx-[2.4vw] md:mt-4">
+          <PhoneDeck
+            layout="arc"
+            backdrop={<CityPlane />}
+            size={{ width: 639, height: 1248 }}
+            hands={[phones]}
+            active={0}
+            front={front}
+            onFront={setFront}
+          />
         </div>
 
-        <div className="reveal mt-16 grid gap-8 md:mt-24 lg:grid-cols-[1fr_1.9fr] lg:gap-16">
+        <div className="reveal relative mt-10 grid gap-8 md:mt-12 lg:grid-cols-[1fr_1.9fr] lg:gap-16">
           <h3 className="display text-4xl text-lima md:text-5xl">
             {t("Tech lead and backend", "Líder técnico y backend")}
           </h3>
