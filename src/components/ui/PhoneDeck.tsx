@@ -2,8 +2,11 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { IPhone } from "@/components/ui/IPhone";
 import { PhoneBody } from "@/components/ui/PhoneBody";
 import { cn } from "@/lib/utils";
+
+const SIZES = "(min-width: 1024px) 24vw, (min-width: 768px) 38vw, 60vw";
 
 type Screen = { src: string; alt: string; caption: string };
 
@@ -12,8 +15,8 @@ type Props = {
   layout: "toss" | "arc";
   /** What the phones stand on, behind them. */
   backdrop: ReactNode;
-  /** Pixel size of the images. */
-  size: { width: number; height: number };
+  /** Pixel size of images that already show their phone. Without it they are bare screens, and an iPhone is drawn. */
+  size?: { width: number; height: number };
   /** One hand of screens per app. All of them stay mounted, so changing app never waits for an image. */
   hands: Screen[][];
   active: number;
@@ -100,23 +103,25 @@ export const PhoneDeck = ({ layout, backdrop, size, hands, active, front, onFron
                 }}
               >
                 <span className="deck-lean">
-                  {layout === "arc" ? (
-                    <span aria-hidden className="deck-body phone-body">
-                      <PhoneBody />
-                    </span>
+                  {size ? (
+                    <>
+                      <span aria-hidden className="deck-body phone-body">
+                        <PhoneBody />
+                      </span>
+                      <Image
+                        src={screen.src}
+                        alt={screen.alt}
+                        width={size.width}
+                        height={size.height}
+                        sizes={SIZES}
+                        draggable={false}
+                        className="deck-front relative h-auto w-full"
+                      />
+                      <span aria-hidden className="deck-rim" />
+                    </>
                   ) : (
-                    <span aria-hidden className="deck-shadow" />
+                    <IPhone src={screen.src} alt={screen.alt} sizes={SIZES} className="w-full" />
                   )}
-                  <Image
-                    src={screen.src}
-                    alt={screen.alt}
-                    width={size.width}
-                    height={size.height}
-                    sizes="(min-width: 1024px) 24vw, (min-width: 768px) 38vw, 60vw"
-                    draggable={false}
-                    className="deck-front relative h-auto w-full"
-                  />
-                  {layout === "arc" && <span aria-hidden className="deck-rim" />}
                   <span className="deck-label">{screen.caption}</span>
                 </span>
               </button>

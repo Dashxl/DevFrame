@@ -34,7 +34,7 @@ export const Antoja = () => {
       stores: null,
       screens: [
         {
-          src: "/antoja/antoja-customer-home-v2.webp",
+          src: "/antoja/antoja-customer-home-screen.webp",
           caption: t("What's nearby", "Lo que hay cerca"),
           alt: t(
             "Antoja customer app home screen with search, deals and nearby restaurants",
@@ -42,7 +42,7 @@ export const Antoja = () => {
           ),
         },
         {
-          src: "/antoja/antoja-customer-tracking.webp",
+          src: "/antoja/antoja-customer-tracking-screen.webp",
           caption: t("Live tracking", "Seguimiento en vivo"),
           alt: t(
             "Antoja order tracking on a map with the delivery status and the pickup code",
@@ -50,7 +50,7 @@ export const Antoja = () => {
           ),
         },
         {
-          src: "/antoja/antoja-customer-orders.webp",
+          src: "/antoja/antoja-customer-orders-screen.webp",
           caption: t("Order history", "Historial de pedidos"),
           alt: t(
             "Antoja list of in-progress orders with their status and total",
@@ -69,7 +69,7 @@ export const Antoja = () => {
       stores: STORES.business,
       screens: [
         {
-          src: "/antoja/antoja-business-home.webp",
+          src: "/antoja/antoja-business-home-screen.webp",
           caption: t("Today's sales", "Ventas de hoy"),
           alt: t(
             "Antoja Negocios dashboard with today's sales, key figures and an hourly sales chart",
@@ -77,7 +77,7 @@ export const Antoja = () => {
           ),
         },
         {
-          src: "/antoja/antoja-business-orders.webp",
+          src: "/antoja/antoja-business-orders-screen.webp",
           caption: t("Incoming orders", "Pedidos entrantes"),
           alt: t(
             "Antoja Negocios orders list with status filters and a button to mark each order ready",
@@ -85,7 +85,7 @@ export const Antoja = () => {
           ),
         },
         {
-          src: "/antoja/antoja-business-reports.webp",
+          src: "/antoja/antoja-business-reports-screen.webp",
           caption: t("Weekly report", "Reporte semanal"),
           alt: t(
             "Antoja Negocios weekly report with income, a daily bar chart and the amount owed",
@@ -104,7 +104,7 @@ export const Antoja = () => {
       stores: STORES.courier,
       screens: [
         {
-          src: "/antoja/antoja-courier-route.webp",
+          src: "/antoja/antoja-courier-route-screen.webp",
           caption: t("Route in hand", "Ruta en mano"),
           alt: t(
             "Antoja Repartidor delivery route on a map with the customer's details",
@@ -112,7 +112,7 @@ export const Antoja = () => {
           ),
         },
         {
-          src: "/antoja/antoja-courier-earnings.webp",
+          src: "/antoja/antoja-courier-earnings-screen.webp",
           caption: t("Weekly earnings", "Ganancias por semana"),
           alt: t(
             "Antoja Repartidor earnings screen with the weekly total and a daily chart",
@@ -120,7 +120,7 @@ export const Antoja = () => {
           ),
         },
         {
-          src: "/antoja/antoja-courier-profile.webp",
+          src: "/antoja/antoja-courier-profile-screen.webp",
           caption: t("Profile and rating", "Perfil y calificación"),
           alt: t(
             "Antoja Repartidor profile with deliveries, rating, vehicle and balance",
@@ -195,7 +195,6 @@ export const Antoja = () => {
             <PhoneDeck
               layout="toss"
               backdrop={<Burst rays="#e63a27" dots="#f6b93b" className="deck-burst" />}
-              size={{ width: 582, height: 1130 }}
               hands={apps.map((item) => item.screens)}
               active={active}
               front={front}

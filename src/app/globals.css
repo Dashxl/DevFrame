@@ -214,11 +214,85 @@
 }
 
 /*
+  The iPhone drawn around a capture. Everything is in % of its width, so it scales as one piece. The screen keeps the
+  920 x 2000 shape of the captures.
+*/
+.iphone {
+  position: relative;
+  display: block;
+  flex: none;
+  aspect-ratio: 1000 / 2087;
+  container-type: inline-size;
+}
+/* Side keys: action and volume on the left, power and camera control on the right. */
+.iphone::before,
+.iphone::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1.6cqw;
+  background-repeat: no-repeat;
+}
+.iphone::before {
+  right: calc(100% - 0.5cqw);
+  border-radius: 1cqw 0 0 1cqw;
+  background-image: linear-gradient(#a7a29b, #a7a29b), linear-gradient(#a7a29b, #a7a29b), linear-gradient(#a7a29b, #a7a29b);
+  background-size: 100% 4.5%, 100% 8%, 100% 8%;
+  background-position: 0 19%, 0 27%, 0 37%;
+}
+.iphone::after {
+  left: calc(100% - 0.5cqw);
+  border-radius: 0 1cqw 1cqw 0;
+  background-image: linear-gradient(#a7a29b, #a7a29b), linear-gradient(#77726c, #77726c);
+  background-size: 100% 12%, 100% 7%;
+  background-position: 0 31%, 0 68%;
+}
+.iphone-body,
+.iphone-bezel,
+.iphone-screen {
+  position: absolute;
+  display: block;
+}
+/* Titanium: light catching a brushed edge. */
+.iphone-body {
+  inset: 0;
+  border-radius: 16.2cqw;
+  background: linear-gradient(145deg, #f6f3ee, #8d8881 18%, #cfcac3 44%, #77726c 70%, #e9e5df 90%, #a39e97);
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.35),
+    0 7cqw 12cqw -3cqw rgb(45 6 2 / 0.6);
+}
+.iphone-bezel {
+  inset: 1.2cqw;
+  border-radius: 15cqw;
+  background: #07070a;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+}
+.iphone-screen {
+  inset: 2.5cqw;
+  overflow: hidden;
+  border-radius: 12.5cqw;
+  background: var(--color-crema);
+}
+.iphone-screen::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 2.3cqw;
+  width: 28cqw;
+  height: 8.2cqw;
+  border-radius: 99px;
+  background: #07070a;
+  translate: -50% 0;
+}
+
+/*
   Antoja's phones, tossed on the table like cards. Each slot is a place in the deck (x and y in % of it), an angle and a
   size; the front one is slot 0. A hand that is not dealt waits piled up in the middle, invisible.
 */
 .deck {
-  --phone: 62cqw;
+  --phone: 55cqw;
   position: relative;
   container-type: size;
   height: min(132vw, 46rem);
@@ -254,7 +328,7 @@
   position: absolute;
   left: 0;
   top: 0;
-  width: min(var(--phone), 46cqh);
+  width: min(var(--phone), 41cqh);
   cursor: pointer;
   transform: translate(calc(50cqw - 50%), calc(56cqh - 50%)) perspective(1400px) rotate(-3deg) rotateY(0deg) scale(0.7);
   transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
@@ -277,13 +351,6 @@
   display: block;
   transform: translate(calc(var(--lean-x, 0) * var(--depth) * 1px), calc(var(--lean-y, 0) * var(--depth) * 1px));
   transition: transform 0.35s ease-out;
-}
-/* Follows the outline of the phone inside its image, which has a transparent margin. */
-.deck-shadow {
-  position: absolute;
-  inset: 1% 7% 4%;
-  border-radius: 13% / 6.5%;
-  box-shadow: 0 26px 50px 4px rgb(60 8 2 / 0.6);
 }
 /* A sticker that keeps its size whatever the size of its phone. */
 .deck-label {
@@ -313,7 +380,7 @@
 }
 @media (min-width: 48rem) {
   .deck-toss {
-    --phone: 41cqw;
+    --phone: 36.5cqw;
     height: auto;
     aspect-ratio: 1.12;
   }

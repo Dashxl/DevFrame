@@ -58,7 +58,7 @@ src/
     opengraph-image.tsx    Link preview image, generated at build time
   components/
     sections/              Navbar, ElevatorRide and one file per section
-    ui/                    ElevatorDoors, PhoneDeck, PhoneBody, BrandPhone, LiveSite, CityPlane, CodeWipe, CurvedTicker, RollingText, toggles, Gengar
+    ui/                    ElevatorDoors, PhoneDeck, IPhone, PhoneBody, BrandPhone, LiveSite, CityPlane, CodeWipe, CurvedTicker, RollingText, toggles, Gengar
   lib/
     floors.ts              The floors: ids and names, used by the navbar
     i18n.tsx               English and Spanish

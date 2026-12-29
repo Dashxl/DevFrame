@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { IPhone } from "@/components/ui/IPhone";
 import { useLang } from "@/lib/i18n";
 
 // What the doors reveal: the three apps in front of the name.
@@ -9,19 +9,19 @@ export const AntojaScene = () => {
 
   const phones = [
     {
-      src: "/antoja/antoja-business-home.webp",
+      src: "/antoja/antoja-business-home-screen.webp",
       alt: t("Antoja Negocios: today's sales for a restaurant", "Antoja Negocios: las ventas del día de un restaurante"),
-      className: "z-0 h-[84%] -rotate-6 translate-x-[14%]",
+      className: "z-0 h-[84%] -rotate-6 translate-x-[6%]",
     },
     {
-      src: "/antoja/antoja-customer-home-v2.webp",
+      src: "/antoja/antoja-customer-home-screen.webp",
       alt: t("Antoja: the customer app home screen", "Antoja: inicio de la app para clientes"),
       className: "z-10 h-full",
     },
     {
-      src: "/antoja/antoja-courier-route.webp",
+      src: "/antoja/antoja-courier-route-screen.webp",
       alt: t("Antoja Repartidor: a delivery route on the map", "Antoja Repartidor: una ruta de entrega en el mapa"),
-      className: "z-0 h-[84%] rotate-6 -translate-x-[14%]",
+      className: "z-0 h-[84%] rotate-6 -translate-x-[6%]",
     },
   ];
 
@@ -41,15 +41,7 @@ export const AntojaScene = () => {
       </p>
       <div className="ride-settle absolute inset-x-0 -bottom-[6svh] flex h-[54svh] items-end justify-center wide:-bottom-[12svh] wide:h-[min(80svh,46vw)]">
         {phones.map((phone) => (
-          <Image
-            key={phone.src}
-            src={phone.src}
-            alt={phone.alt}
-            width={582}
-            height={1130}
-            sizes="42svh"
-            className={`relative w-auto max-w-none ${phone.className}`}
-          />
+          <IPhone key={phone.src} src={phone.src} alt={phone.alt} sizes="42svh" className={phone.className} />
         ))}
       </div>
     </section>
