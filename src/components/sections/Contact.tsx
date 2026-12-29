@@ -13,16 +13,13 @@ const channels = [
   { name: "Instagram", href: "https://www.instagram.com/dash._.xl/", Icon: Instagram },
 ];
 
-// The ground floor: closed doors, with Gengar waiting in front of them.
+// The ground floor: the same steel and lights as the elevator, with Gengar waiting.
 export const Contact = () => {
   const { t } = useLang();
 
   return (
     <footer id="contact" data-floor="contact" className="relative isolate overflow-hidden bg-steel-950 px-5 pb-8 pt-28 text-white md:px-[2.4vw] md:pt-36">
-      <div aria-hidden className="absolute inset-0 -z-10 flex">
-        <div className="steel-door steel-door-left h-full w-1/2 opacity-80" />
-        <div className="steel-door steel-door-right h-full w-1/2 opacity-80" />
-      </div>
+      <div aria-hidden className="steel-wall absolute inset-0 -z-10" />
       <div className="mx-auto max-w-[88rem]">
         <div className="grid gap-12 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-16">
           <div>
@@ -31,8 +28,8 @@ export const Contact = () => {
             </h2>
             <p className="mt-8 max-w-xl text-pretty text-xl leading-snug md:text-2xl md:leading-snug">
               {t(
-                "I'm looking for a team where I can build web and mobile products end to end. If you have a role or a project in mind, write to me.",
-                "Busco un equipo donde pueda construir productos web y móviles de principio a fin. Si tienes un puesto o un proyecto en mente, escríbeme."
+                "If you have a web or mobile project in mind, or just want to talk about one, write to me.",
+                "Si tienes en mente un proyecto web o móvil, o solo quieres platicar de uno, escríbeme."
               )}
             </p>
           </div>

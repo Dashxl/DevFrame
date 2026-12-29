@@ -23,15 +23,12 @@ export const Navbar = () => {
   useEffect(() => {
     let raf = 0;
     let lastIndex = 0;
+    // Where each section starts, measured only when the page changes size, so scrolling never has to ask.
+    let starts: { index: number; top: number }[] = [];
     const update = () => {
       raf = 0;
-      const line = window.innerHeight * ARRIVAL_LINE;
-      let index = 0;
-      document.querySelectorAll<HTMLElement>("[data-floor]").forEach((section) => {
-        if (section.getBoundingClientRect().top > line) return;
-        const found = floors.findIndex((floor) => floor.id === (section.dataset.floor as FloorId));
-        index = Math.max(index, found);
-      });
+      const line = window.scrollY + window.innerHeight * ARRIVAL_LINE;
+      const index = starts.reduce((found, start) => (start.top <= line ? Math.max(found, start.index) : found), 0);
       if (index === lastIndex) return;
       setGoingUp(index < lastIndex);
       setCurrent(index);
@@ -40,13 +37,20 @@ export const Navbar = () => {
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
-    update();
+    const measure = () => {
+      starts = [...document.querySelectorAll<HTMLElement>("[data-floor]")].map((section) => ({
+        index: floors.findIndex((floor) => floor.id === (section.dataset.floor as FloorId)),
+        top: section.getBoundingClientRect().top + window.scrollY,
+      }));
+      schedule();
+    };
+    const resize = new ResizeObserver(measure);
+    resize.observe(document.body);
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
     return () => {
       cancelAnimationFrame(raf);
+      resize.disconnect();
       window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
     };
   }, []);
 
@@ -64,7 +68,7 @@ export const Navbar = () => {
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:pt-4">
       <nav
         aria-label={t("Main", "Principal")}
-        className="mx-auto max-w-[68rem] rounded-[1.75rem] bg-steel-950/90 text-white shadow-[0_8px_30px_rgb(0_0_0/0.25)] ring-1 ring-white/12 backdrop-blur-md"
+        className="mx-auto max-w-[68rem] rounded-[1.75rem] bg-steel-950/95 text-white lg:bg-steel-950/90 shadow-[0_8px_30px_rgb(0_0_0/0.25)] ring-1 ring-white/12 lg:backdrop-blur-md"
       >
         <div className="flex h-14 items-center gap-3 pl-2 pr-2">
           {/* The elevator display: which section this is, and the way it is moving. It doubles as the way back to the top. */}

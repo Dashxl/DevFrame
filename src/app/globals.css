@@ -149,6 +149,70 @@
   box-shadow: inset 1px 0 0 rgb(0 0 0 / 0.7), inset 14px 0 24px -14px rgb(0 0 0 / 0.75);
 }
 
+/* The same metal without the seam between two doors. */
+.steel-wall {
+  background:
+    radial-gradient(42% 50% at 22% 0%, rgb(157 217 238 / 0.42), transparent 70%),
+    radial-gradient(42% 50% at 78% 0%, rgb(199 155 242 / 0.42), transparent 70%),
+    linear-gradient(180deg, #3a4759 0%, #252e3b 26%, #171d27 62%, #0f141b 100%);
+}
+
+/* With a mouse, the planes of the first scene shift a little, each by its own depth. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-plane {
+    translate: calc(var(--px, 0) * var(--plane)) calc(var(--py, 0) * var(--plane) * 0.5);
+    transition: translate 0.7s ease-out;
+  }
+}
+
+/*
+  The elevator ride, tied to the scroll by the browser itself. Only finished layers move, so nothing is painted again
+  on the way. ElevatorRide.tsx does the same for browsers without scroll timelines.
+*/
+@keyframes ride-door-left {
+  0%, 10% { transform: translate3d(-101%, 0, 0); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+  42%, 47% { transform: translate3d(0, 0, 0); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+  86%, 100% { transform: translate3d(-101%, 0, 0); }
+}
+@keyframes ride-door-right {
+  0%, 10% { transform: translate3d(101%, 0, 0); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+  42%, 47% { transform: translate3d(0, 0, 0); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+  86%, 100% { transform: translate3d(101%, 0, 0); }
+}
+/* The first scene leaves at once, behind the closed doors. */
+@keyframes ride-hero {
+  0%, 44.5% { transform: translate3d(0, 0, 0); }
+  44.51%, 100% { transform: translate3d(0, -110%, 0); }
+}
+/* Antoja's phones settle as the cabin stops. */
+@keyframes ride-settle {
+  0%, 47% { transform: translate3d(0, 16%, 0); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+  86%, 100% { transform: translate3d(0, 0, 0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ride-hero,
+  .ride-settle {
+    will-change: transform;
+  }
+  @supports (animation-timeline: view()) {
+    .ride {
+      view-timeline: --ride block;
+    }
+    /* Named one by one: the CSS compiler drops "both" from a shorthand without a name. */
+    .ride-hero { animation: ride-hero linear both; }
+    .ride-settle { animation: ride-settle linear both; }
+    .ride [data-ride-doors] > .steel-door-left { animation: ride-door-left linear both; }
+    .ride [data-ride-doors] > .steel-door-right { animation: ride-door-right linear both; }
+    .ride-hero,
+    .ride-settle,
+    .ride [data-ride-doors] > .steel-door-left,
+    .ride [data-ride-doors] > .steel-door-right {
+      animation-timeline: --ride;
+      animation-range: contain 0% contain 100%;
+    }
+  }
+}
+
 /*
   Antoja's phones, tossed on the table like cards. Each slot is a place in the deck (x and y in % of it), an angle and a
   size; the front one is slot 0. A hand that is not dealt waits piled up in the middle, invisible.

@@ -39,10 +39,7 @@ export const AntojaScene = () => {
       <p className="absolute bottom-10 right-[2.4vw] hidden max-w-[17vw] text-pretty text-right text-[clamp(1rem,1.4vw,1.5rem)] font-medium leading-snug wide:block">
         {t("One idea, three apps, a single codebase.", "Una idea, tres apps, un solo código.")}
       </p>
-      <div
-        className="absolute inset-x-0 -bottom-[6svh] flex h-[54svh] items-end justify-center wide:-bottom-[12svh] wide:h-[min(80svh,46vw)]"
-        style={{ transform: "translateY(calc(var(--arrive, 0) * 16%))" }}
-      >
+      <div className="ride-settle absolute inset-x-0 -bottom-[6svh] flex h-[54svh] items-end justify-center wide:-bottom-[12svh] wide:h-[min(80svh,46vw)]">
         {phones.map((phone) => (
           <Image
             key={phone.src}

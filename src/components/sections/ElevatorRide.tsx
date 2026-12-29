@@ -5,9 +5,11 @@ import { ElevatorDoors } from "@/components/ui/ElevatorDoors";
 import { HeroScene } from "@/components/sections/HeroScene";
 import { AntojaScene } from "@/components/sections/AntojaScene";
 
-// Scroll progress of each moment of the ride.
+// Scroll progress of each moment of the ride. The same numbers are in globals.css (.ride), for the browsers that can
+// run it without JavaScript.
 const CLOSE_FROM = 0.1;
 const CLOSED_AT = 0.42;
+const SWAP_AT = 0.445;
 const OPEN_FROM = 0.47;
 const OPENED_AT = 0.86;
 
@@ -17,86 +19,101 @@ const easeInOut = (v: number) => (1 - Math.cos(Math.PI * clamp01(v))) / 2;
 // The first screen stays pinned while the doors close over it, and they open again on Antoja, one floor below.
 // Everything derives from the scroll position, so scrolling back runs the ride in reverse. With reduced motion there
 // are no doors: both screens simply follow one another.
+//
+// To stay smooth on phones, both scenes are painted from the start, Antoja under the first one, and the ride only
+// moves finished layers: the doors, the first scene (which leaves behind the closed doors) and Antoja's phones.
 export const ElevatorRide = () => {
   const rideRef = useRef<HTMLDivElement>(null);
-  const frameRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
-  const nextRef = useRef<HTMLDivElement>(null);
   const leftRef = useRef<HTMLDivElement>(null);
   const rightRef = useRef<HTMLDivElement>(null);
 
+  // Once the first scene has left, its links cannot be reached with the keyboard either.
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      hero.inert = !entry.isIntersecting;
+    });
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
+
+  // Browsers without scroll timelines get the same ride from here.
   useEffect(() => {
     const ride = rideRef.current;
-    const frame = frameRef.current;
     const hero = heroRef.current;
-    const next = nextRef.current;
-    if (!ride || !frame || !hero || !next) return;
+    const left = leftRef.current;
+    const right = rightRef.current;
+    if (!ride || !hero || !left || !right || CSS.supports("animation-timeline: view()")) return;
 
+    const settle = ride.querySelector<HTMLElement>(".ride-settle");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let raf = 0;
+    let start = 0;
+    let range = 1;
 
     const update = () => {
       raf = 0;
       if (reduced.matches) {
-        hero.style.visibility = "";
-        next.style.visibility = "";
+        hero.style.transform = "";
+        if (settle) settle.style.transform = "";
         return;
       }
-      const range = ride.offsetHeight - frame.offsetHeight;
-      const p = range > 0 ? clamp01(-ride.getBoundingClientRect().top / range) : 0;
-      const closed =
-        p < OPEN_FROM
-          ? easeInOut((p - CLOSE_FROM) / (CLOSED_AT - CLOSE_FROM))
-          : 1 - easeInOut((p - OPEN_FROM) / (OPENED_AT - OPEN_FROM));
+      const p = clamp01((window.scrollY - start) / range);
+      const opening = easeInOut((p - OPEN_FROM) / (OPENED_AT - OPEN_FROM));
+      const closed = p < OPEN_FROM ? easeInOut((p - CLOSE_FROM) / (CLOSED_AT - CLOSE_FROM)) : 1 - opening;
       const away = 101 * (1 - closed);
-      if (leftRef.current) leftRef.current.style.transform = `translate3d(${-away}%, 0, 0)`;
-      if (rightRef.current) rightRef.current.style.transform = `translate3d(${away}%, 0, 0)`;
-
-      // The scenes swap behind the closed doors.
-      const arrived = p >= (CLOSED_AT + OPEN_FROM) / 2;
-      hero.style.visibility = arrived ? "hidden" : "visible";
-      next.style.visibility = arrived ? "visible" : "hidden";
-      // The cabin settles as it stops at the floor.
-      next.style.setProperty("--arrive", String(1 - easeInOut((p - OPEN_FROM) / (OPENED_AT - OPEN_FROM))));
+      left.style.transform = `translate3d(${-away}%, 0, 0)`;
+      right.style.transform = `translate3d(${away}%, 0, 0)`;
+      hero.style.transform = p < SWAP_AT ? "translate3d(0, 0, 0)" : "translate3d(0, -110%, 0)";
+      if (settle) settle.style.transform = `translate3d(0, ${16 * (1 - opening)}%, 0)`;
     };
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
+    const measure = () => {
+      start = ride.getBoundingClientRect().top + window.scrollY;
+      range = Math.max(1, ride.offsetHeight - hero.offsetHeight);
+      schedule();
+    };
 
-    update();
+    measure();
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    reduced.addEventListener("change", schedule);
+    window.addEventListener("resize", measure);
+    reduced.addEventListener("change", measure);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      reduced.removeEventListener("change", schedule);
+      window.removeEventListener("resize", measure);
+      reduced.removeEventListener("change", measure);
     };
   }, []);
 
   return (
-    <div ref={rideRef} id="top" data-floor="top" data-ride className="relative h-[320svh] bg-chile motion-reduce:h-auto">
-      {/* Where the display changes floor, and where the "Antoja" link lands: the end of the ride. */}
+    <div ref={rideRef} id="top" data-floor="top" data-ride className="ride relative h-[320svh] bg-steel-950 motion-reduce:h-auto">
+      {/* Where the display changes section, and where the "Antoja" link lands: the end of the ride. */}
       <span data-floor="antoja" aria-hidden className="absolute top-[148svh] h-px w-px motion-reduce:top-[100svh]" />
-      <span id="antoja" className="absolute bottom-0 h-svh w-px" />
+      <span id="antoja" className="absolute bottom-0 h-lvh w-px" />
 
+      {/* As tall as the screen gets when the phone's browser hides its bar, so nothing shows under the doors. */}
       <div
-        ref={frameRef}
         data-ride-frame
-        className="sticky top-0 h-svh overflow-hidden bg-steel-950 motion-reduce:static motion-reduce:h-auto"
+        className="sticky top-0 h-lvh overflow-hidden bg-steel-950 motion-reduce:static motion-reduce:h-auto"
       >
-        <div ref={heroRef} data-ride-scene className="absolute inset-0 motion-reduce:relative motion-reduce:h-svh">
-          <HeroScene />
-        </div>
         <div
-          ref={nextRef}
+          ref={heroRef}
           data-ride-scene
-          className="invisible absolute inset-0 motion-reduce:visible motion-reduce:relative motion-reduce:h-svh"
+          className="ride-hero absolute inset-0 z-10 bg-steel-950 motion-reduce:relative motion-reduce:h-svh"
         >
+          <div className="h-svh">
+            <HeroScene />
+          </div>
+        </div>
+        <div data-ride-scene className="absolute inset-0 motion-reduce:relative motion-reduce:h-svh">
           <AntojaScene />
         </div>
-        <div data-ride-doors aria-hidden className="pointer-events-none absolute inset-0 motion-reduce:hidden">
+        <div data-ride-doors aria-hidden className="pointer-events-none absolute inset-0 z-20 motion-reduce:hidden">
           <ElevatorDoors leftRef={leftRef} rightRef={rightRef} />
         </div>
       </div>

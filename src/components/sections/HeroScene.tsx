@@ -24,20 +24,18 @@ export const HeroScene = () => {
     return () => scene.removeEventListener("pointermove", onMove);
   }, []);
 
-  const plane = (depth: number) => ({
-    translate: `calc(var(--px, 0) * ${depth}px) calc(var(--py, 0) * ${depth * 0.5}px)`,
-  });
-  const planeClass = "transition-[translate] duration-700 ease-out";
+  // Only screens with a mouse split the planes (see .hero-plane): on a phone the scene is a single layer.
+  const plane = (depth: number) => ({ "--plane": `${depth}px` }) as React.CSSProperties;
 
   return (
     <section ref={sceneRef} className="relative h-full overflow-hidden bg-steel-950 text-white">
-      <div className={`absolute -inset-6 ${planeClass}`} style={plane(-14)}>
+      <div className="absolute -inset-6 hero-plane" style={plane(-14)}>
         <Image src="/me/elevator.webp" alt="" fill priority sizes="100vw" className="object-cover object-[50%_30%]" />
       </div>
       <div aria-hidden className="absolute inset-0 bg-linear-to-b from-steel-950/45 via-transparent to-steel-950/95" />
 
       <h1
-        className={`display-tall absolute inset-x-0 top-[6.25rem] uppercase wide:top-[28svh] ${planeClass}`}
+        className="display-tall absolute inset-x-0 top-[6.25rem] uppercase wide:top-[28svh] hero-plane"
         style={plane(12)}
       >
         <span className="flex flex-col items-center wide:flex-row wide:justify-between wide:px-[2.2vw]">
@@ -49,7 +47,7 @@ export const HeroScene = () => {
 
       {/* The figure is centered on his head, which stands in the gap between both words. */}
       <div
-        className={`absolute bottom-[20svh] left-1/2 h-[58svh] wide:left-[47.6%] wide:bottom-0 wide:h-[min(77svh,50vw)] ${planeClass}`}
+        className="absolute bottom-[20svh] left-1/2 h-[58svh] wide:left-[47.6%] wide:bottom-0 wide:h-[min(77svh,50vw)] hero-plane"
         style={{ ...plane(30), transform: "translateX(-65%)" }}
       >
         <Image

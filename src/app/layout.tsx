@@ -59,7 +59,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <noscript>
-          <style>{`[data-logo-intro],[data-ride-doors]{display:none}[data-ride],[data-ride-frame],[data-ride-scene]{position:relative!important;height:auto!important;visibility:visible!important}[data-ride-scene]{min-height:100svh}`}</style>
+          <style>{`[data-logo-intro],[data-ride-doors]{display:none}[data-ride],[data-ride-frame],[data-ride-scene]{position:relative!important;height:auto!important;visibility:visible!important}[data-ride-scene]{min-height:100svh}[data-ride] *{animation:none!important}`}</style>
         </noscript>
       </head>
       <body className={archivo.variable}>
