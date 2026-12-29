@@ -263,6 +263,31 @@
   .deck-phone[data-slot="2"] .deck-label { left: 58%; bottom: 3%; }
 }
 
+/* The phone drawn next to Antoja's website. Everything is in % of its width, so it scales as one piece. */
+.web-phone {
+  container-type: inline-size;
+}
+.web-phone-screen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 9 / 19;
+  padding-top: 12cqw;
+  border: 3.6cqw solid #14070c;
+  border-radius: 17cqw;
+  background: var(--color-chile);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.22), 0 30px 60px -14px rgb(29 10 18 / 0.7);
+}
+.web-phone-island {
+  position: absolute;
+  left: 50%;
+  top: 3.6cqw;
+  width: 27cqw;
+  height: 7.6cqw;
+  border-radius: 99px;
+  background: #14070c;
+  translate: -50% 0;
+}
+
 @keyframes floor-in {
   from { transform: translateY(var(--from, 100%)); }
 }

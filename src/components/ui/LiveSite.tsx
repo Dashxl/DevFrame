@@ -9,14 +9,16 @@ type Props = {
   url: string;
   host: string;
   title: string;
-  /** Width the site is laid out at. It is then scaled to the frame, never enlarged. */
-  layoutWidth: number;
   className?: string;
 };
 
+// Width the site is laid out at, given the width of the frame. On a phone it is the frame's own, so the site shows its
+// phone version at full size; on larger screens it is a tablet's or a laptop's, scaled down to fit.
+const layoutWidthFor = (width: number) => (width < 600 ? width : width < 900 ? 1024 : 1280);
+
 // The real site, running inside a frame. Until someone asks to use it, the frame lets the scroll through, so it never
 // traps the page; it lets go again when the mouse leaves or with the button in its bar.
-export const LiveSite = ({ url, host, title, layoutWidth, className }: Props) => {
+export const LiveSite = ({ url, host, title, className }: Props) => {
   const { t } = useLang();
   const screenRef = useRef<HTMLDivElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -28,10 +30,9 @@ export const LiveSite = ({ url, host, title, layoutWidth, className }: Props) =>
   useEffect(() => {
     const screen = screenRef.current;
     if (!screen) return;
-    // A hidden frame measures 0 and never intersects, so it never loads the site either.
     const resize = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect;
-      if (width > 0) setSize({ width, height });
+      setSize({ width, height });
     });
     const nearby = new IntersectionObserver(
       ([entry]) => {
@@ -65,7 +66,7 @@ export const LiveSite = ({ url, host, title, layoutWidth, className }: Props) =>
     requestAnimationFrame(() => iframeRef.current?.focus({ preventScroll: true }));
   };
 
-  const scale = size ? Math.min(1, size.width / layoutWidth) : 1;
+  const scale = size ? Math.min(1, size.width / layoutWidthFor(size.width)) : 1;
 
   return (
     <div
