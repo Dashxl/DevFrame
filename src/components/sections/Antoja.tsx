@@ -34,7 +34,7 @@ export const Antoja = () => {
       stores: null,
       screens: [
         {
-          src: "/antoja/antoja-customer-home.webp",
+          src: "/antoja/antoja-customer-home-v2.webp",
           caption: t("What's nearby", "Lo que hay cerca"),
           alt: t(
             "Antoja customer app home screen with search, deals and nearby restaurants",

@@ -14,7 +14,7 @@ export const AntojaScene = () => {
       className: "z-0 h-[84%] -rotate-6 translate-x-[14%]",
     },
     {
-      src: "/antoja/antoja-customer-home.webp",
+      src: "/antoja/antoja-customer-home-v2.webp",
       alt: t("Antoja: the customer app home screen", "Antoja: inicio de la app para clientes"),
       className: "z-10 h-full",
     },
