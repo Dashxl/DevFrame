@@ -702,8 +702,3 @@
     transform: rotateX(5deg) rotateY(-13deg) rotateZ(1.5deg);
   }
 }
-
-/* Set by an inline script in <head> once the intro has played in this session. */
-html[data-intro="seen"] [data-logo-intro] {
-  display: none;
-}

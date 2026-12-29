@@ -1,4 +1,3 @@
-import { LogoIntro } from "@/components/sections/LogoIntro";
 import { Navbar } from "@/components/sections/Navbar";
 import { ElevatorRide } from "@/components/sections/ElevatorRide";
 import { Antoja } from "@/components/sections/Antoja";
@@ -12,7 +11,6 @@ import { Contact } from "@/components/sections/Contact";
 export default function Home() {
   return (
     <>
-      <LogoIntro />
       <Navbar />
       <ElevatorRide />
       <Antoja />

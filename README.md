@@ -53,11 +53,11 @@ Open [http://localhost:3000](http://localhost:3000).
 ```text
 src/
   app/
-    layout.tsx             Font, metadata, theme and intro initialization
+    layout.tsx             Font, metadata, and theme initialization
     globals.css            Design tokens, steel doors and motion
     opengraph-image.tsx    Link preview image, generated at build time
   components/
-    sections/              LogoIntro, Navbar, ElevatorRide and one file per section
+    sections/              Navbar, ElevatorRide and one file per section
     ui/                    ElevatorDoors, PhoneDeck, PhoneBody, BrandPhone, LiveSite, CityPlane, CodeWipe, CurvedTicker, RollingText, toggles, Gengar
   lib/
     floors.ts              The floors: ids and names, used by the navbar

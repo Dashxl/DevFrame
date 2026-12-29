@@ -13,7 +13,7 @@ const archivo = Archivo({
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://dev-frame.vercel.app";
 const title = "Sandro Ramírez — Full Stack & Mobile Developer";
 const description =
-  "Full Stack and Mobile Developer building web and mobile products with Flutter, Next.js, TypeScript and Node.js. Open to new opportunities.";
+  "Full Stack and Mobile Developer building web and mobile products with Flutter, Next.js, TypeScript and Node.js.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -45,9 +45,6 @@ export const viewport: Viewport = {
 // Runs before first paint so the page never flashes the wrong theme.
 const themeScript = `(function(){try{var s=localStorage.getItem("theme");var t=s==="light"||s==="dark"?s:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}})()`;
 
-// The logo intro plays once per session; this hides it before paint on later visits so it never flashes.
-const introScript = `(function(){try{if(sessionStorage.getItem("intro-seen"))document.documentElement.dataset.intro="seen"}catch(e){}})()`;
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -57,9 +54,8 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <noscript>
-          <style>{`[data-logo-intro],[data-ride-doors]{display:none}[data-ride],[data-ride-frame],[data-ride-scene]{position:relative!important;height:auto!important;visibility:visible!important}[data-ride-scene]{min-height:100svh}[data-ride] *{animation:none!important}`}</style>
+          <style>{`[data-ride-doors]{display:none}[data-ride],[data-ride-frame],[data-ride-scene]{position:relative!important;height:auto!important;visibility:visible!important}[data-ride-scene]{min-height:100svh}[data-ride] *{animation:none!important}`}</style>
         </noscript>
       </head>
       <body className={archivo.variable}>
