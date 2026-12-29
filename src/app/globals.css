@@ -311,13 +311,6 @@
   --button: linear-gradient(90deg, #8b93a1, #2d323b 22% 78%, #8b93a1);
   --buttons: var(--button) 50% 27% / 42% 14% no-repeat;
 }
-.phone-glare {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(112deg, rgb(255 255 255 / 0.2) 0 16%, rgb(255 255 255 / 0.05) 34%, transparent 34.3%);
-}
-
 /*
   CiviX's phones: a carousel over a city. The one in the middle stands closest, and the other two turn toward it. The
   whole stage leans with the mouse.
@@ -349,11 +342,11 @@
   transform: translateZ(0.5px);
 }
 .deck-body,
-.deck-glass {
+.deck-rim {
   position: absolute;
   inset: 0.8% 5.7% 5.45%;
 }
-.deck-glass {
+.deck-rim {
   border-radius: 14% / 6.8%;
   box-shadow: inset 0 0 0 1.5px rgb(214 224 240 / 0.55), inset 0 0 0 3px rgb(0 0 0 / 0.55);
   transform: translateZ(1.5px);
@@ -499,40 +492,30 @@
   text-align: center;
 }
 
-/* Painted on the elevator doors; the ride sets --spin. */
-.door-burst {
-  width: 100%;
-  rotate: var(--spin, 0deg);
-}
-
-/*
-  The phone drawn next to Antoja's website. Everything is in % of its width, so it scales as one piece. What floats over
-  the glass has its own height (translateZ).
-*/
+/* The phone drawn next to Antoja's website. Everything is in % of its width, so it scales as one piece. */
 .brand-phone {
   position: relative;
   container-type: inline-size;
-  perspective: 62rem;
-  font-weight: 700;
+  perspective: 70rem;
 }
 .brand-phone-body {
-  --depth-z: 11cqw;
+  --depth-z: 10cqw;
   --radius: 16cqw;
-  --metal: #a3271a;
-  --metal-light: #ff9a7d;
-  --metal-dark: #4d0f08;
+  --metal: #3b2a33;
+  --metal-light: #8d7a84;
+  --metal-dark: #14070c;
   position: relative;
   aspect-ratio: 9 / 18.6;
-  transform: rotateX(-5deg) rotateY(-27deg) rotateZ(4deg);
+  transform: rotateX(-3deg) rotateY(-20deg);
 }
 .brand-phone-body::before {
   content: "";
   position: absolute;
-  inset: 6% -6% -5% 4%;
+  inset: 6% -4% -4% 4%;
   border-radius: 20cqw;
-  background: rgb(29 10 18 / 0.55);
+  background: rgb(29 10 18 / 0.5);
   filter: blur(9cqw);
-  transform: translateZ(-24cqw);
+  transform: translateZ(-22cqw);
 }
 .brand-phone-body .phone-side {
   top: 15.5cqw;
@@ -544,7 +527,7 @@
   padding: 3.4cqw;
   border-radius: 16cqw;
   background: #14070c;
-  box-shadow: inset 0 0 0 0.7cqw #ff9a7d, inset 0 0 0 1.3cqw #4d0f08;
+  box-shadow: inset 0 0 0 0.7cqw #8d7a84;
   transform: translateZ(0.5px);
 }
 .brand-phone-screen {
@@ -552,22 +535,21 @@
   height: 100%;
   overflow: hidden;
   border-radius: 12.6cqw;
-  background: #ffe3a3;
+  background: var(--color-crema);
 }
-.brand-phone-burst {
+.brand-phone-bowl {
   position: absolute;
   left: 50%;
-  top: 43%;
-  width: 200cqw;
-  max-width: none;
-  translate: -50% -50%;
+  top: 48%;
+  width: 46cqw;
+  translate: -47% -50%;
 }
 .brand-phone-name {
   position: absolute;
   inset-inline: 0;
-  top: 41cqw;
+  top: 64%;
   color: var(--color-chile);
-  font-size: 37cqw;
+  font-size: 25cqw;
   text-align: center;
 }
 .brand-phone-island {
@@ -579,106 +561,6 @@
   border-radius: 99px;
   background: #14070c;
   translate: -50% 0;
-}
-.brand-phone-rider {
-  position: absolute;
-  left: -27cqw;
-  top: 77cqw;
-  width: 124cqw;
-  max-width: none;
-  overflow: visible;
-  transform: translateZ(15cqw);
-}
-.brand-phone-order {
-  position: absolute;
-  left: 8cqw;
-  right: 8cqw;
-  bottom: 9cqw;
-  display: grid;
-  padding: 3.6cqw 5cqw 4.6cqw;
-  border-radius: 6cqw;
-  background: #fff;
-  color: var(--color-noche);
-  font-size: 5.4cqw;
-  font-weight: 500;
-  line-height: 1.35;
-  box-shadow: 0 5cqw 9cqw -3cqw rgb(0 0 0 / 0.7);
-  transform: translateZ(9cqw);
-}
-.brand-phone-order b {
-  font-size: 6.5cqw;
-  font-stretch: 88%;
-  white-space: nowrap;
-}
-.brand-phone-order i {
-  height: 1.9cqw;
-  margin-top: 2.4cqw;
-  border-radius: 99px;
-  background: linear-gradient(90deg, var(--color-chile) 72%, #ecd9c4 72%);
-}
-.brand-phone-badge {
-  position: absolute;
-  left: -24cqw;
-  top: 24cqw;
-  display: grid;
-  width: 37cqw;
-  height: 37cqw;
-  place-content: center;
-  border: 1.6cqw solid #fff;
-  border-radius: 50%;
-  background: #158052;
-  color: #fff;
-  font-size: 5.1cqw;
-  line-height: 1.1;
-  text-align: center;
-  box-shadow: 0 5cqw 10cqw -3cqw rgb(29 10 18 / 0.7);
-  transform: translateZ(18cqw) rotate(-12deg);
-}
-.brand-phone-badge b {
-  font-size: 14cqw;
-  font-stretch: 75%;
-  font-weight: 900;
-  line-height: 0.95;
-}
-.brand-phone-tag {
-  position: absolute;
-  right: 1cqw;
-  top: 75cqw;
-  display: flex;
-  align-items: center;
-  gap: 1.8cqw;
-  padding: 2.3cqw 3.6cqw;
-  border-radius: 99px;
-  background: #fff;
-  color: var(--color-noche);
-  font-size: 4.9cqw;
-  white-space: nowrap;
-  box-shadow: 0 5cqw 10cqw -3cqw rgb(29 10 18 / 0.7);
-  transform: translateZ(17cqw) rotate(6deg);
-}
-.brand-phone-tag svg {
-  width: 4.4cqw;
-}
-.scene-wheel {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-@keyframes scene-town {
-  to { transform: translateX(200px); }
-}
-@keyframes scene-road {
-  to { transform: translateX(40px); }
-}
-@keyframes scene-wheel {
-  to { transform: rotate(-360deg); }
-}
-@keyframes scene-bob {
-  50% { transform: translateY(-3px) rotate(0.6deg); }
-}
-@keyframes scene-wind {
-  from { transform: translateX(-14px); opacity: 0; }
-  40% { opacity: 1; }
-  to { transform: translateX(20px); opacity: 0; }
 }
 
 @keyframes floor-in {
@@ -697,8 +579,8 @@
   to { transform: rotateX(64deg) rotateZ(14deg); }
 }
 @keyframes phone-turn {
-  from { transform: rotateX(-10deg) rotateY(-40deg) rotateZ(6deg); }
-  to { transform: rotateX(0deg) rotateY(-14deg) rotateZ(2deg); }
+  from { transform: rotateX(-5deg) rotateY(-28deg); }
+  to { transform: rotateX(0deg) rotateY(-12deg); }
 }
 @keyframes burst-turn {
   from { rotate: -30deg; }
@@ -709,21 +591,13 @@
   .deck[data-live] .city-ring {
     animation: city-ring 2.8s ease-out var(--beat) infinite;
   }
-  .brand-phone[data-live] {
-    .scene-town { animation: scene-town 9s linear infinite; }
-    .scene-road { animation: scene-road 0.55s linear infinite; }
-    .scene-wheel { animation: scene-wheel 0.7s linear infinite; }
-    .scene-bob { animation: scene-bob 0.5s ease-in-out infinite; }
-    .scene-wind { animation: scene-wind 0.8s linear infinite; }
-  }
   .rise-in {
     animation: rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
   /* Content settles in as it enters the screen. Browsers without scroll timelines simply show it. */
   @supports (animation-timeline: view()) {
     /* The fireworks turn with the scroll, and so do the city and the drawn phone. */
-    .deck-burst,
-    .brand-phone-burst {
+    .deck-burst {
       animation: burst-turn linear both;
       animation-timeline: view();
     }

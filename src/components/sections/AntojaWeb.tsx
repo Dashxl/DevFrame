@@ -49,7 +49,7 @@ export const AntojaWeb = () => {
           </a>
         </div>
 
-        <div className="relative mt-12 md:mt-16 md:pr-[14%]">
+        <div className="relative mt-12 md:mt-16 md:pr-[13%]">
           <LiveSite
             url={URL}
             host="antoja.com.mx"
@@ -57,13 +57,8 @@ export const AntojaWeb = () => {
             className="h-[78svh] md:aspect-[1.5] md:h-auto"
           />
           {/* Only a drawing: on a real phone, the live frame above already shows the phone version. */}
-          <div className="pointer-events-none absolute -bottom-[9%] right-[1.5%] hidden w-[20%] md:block">
-            <BrandPhone
-              label={t("Illustration: an Antoja courier rides out of a phone", "Ilustración: un repartidor de Antoja sale de un celular")}
-              order={{ title: t("Your order is on its way", "Tu pedido va en camino"), detail: "El Fogón de Lupita" }}
-              badge={{ big: "0%", small: t("commission", "comisión") }}
-              tag={t("7 km around", "7 km a la redonda")}
-            />
+          <div className="pointer-events-none absolute -bottom-[8%] right-[1.5%] hidden w-[18%] md:block">
+            <BrandPhone label={t("A phone opening the Antoja app", "Un celular abriendo la app Antoja")} />
           </div>
         </div>
 

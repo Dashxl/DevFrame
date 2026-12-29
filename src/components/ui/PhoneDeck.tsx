@@ -116,7 +116,7 @@ export const PhoneDeck = ({ layout, backdrop, size, hands, active, front, onFron
                     draggable={false}
                     className="deck-front relative h-auto w-full"
                   />
-                  {layout === "arc" && <span aria-hidden className="deck-glass phone-glare" />}
+                  {layout === "arc" && <span aria-hidden className="deck-rim" />}
                   <span className="deck-label">{screen.caption}</span>
                 </span>
               </button>

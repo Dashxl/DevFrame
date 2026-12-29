@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Burst } from "@/components/ui/Burst";
 import { ElevatorDoors } from "@/components/ui/ElevatorDoors";
 import { HeroScene } from "@/components/sections/HeroScene";
 import { AntojaScene } from "@/components/sections/AntojaScene";
@@ -9,7 +8,7 @@ import { AntojaScene } from "@/components/sections/AntojaScene";
 // Scroll progress of each moment of the ride.
 const CLOSE_FROM = 0.1;
 const CLOSED_AT = 0.42;
-const OPEN_FROM = 0.52;
+const OPEN_FROM = 0.47;
 const OPENED_AT = 0.86;
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
@@ -52,9 +51,6 @@ export const ElevatorRide = () => {
       const away = 101 * (1 - closed);
       if (leftRef.current) leftRef.current.style.transform = `translate3d(${-away}%, 0, 0)`;
       if (rightRef.current) rightRef.current.style.transform = `translate3d(${away}%, 0, 0)`;
-
-      // Antoja's firework, painted on the doors, turns as they move.
-      ride.style.setProperty("--spin", `${(p * 300).toFixed(1)}deg`);
 
       // The scenes swap behind the closed doors.
       const arrived = p >= (CLOSED_AT + OPEN_FROM) / 2;
@@ -101,7 +97,7 @@ export const ElevatorRide = () => {
           <AntojaScene />
         </div>
         <div data-ride-doors aria-hidden className="pointer-events-none absolute inset-0 motion-reduce:hidden">
-          <ElevatorDoors leftRef={leftRef} rightRef={rightRef} mark={<Burst rays="#f6b93b" dots="#e63a27" className="door-burst" />} />
+          <ElevatorDoors leftRef={leftRef} rightRef={rightRef} />
         </div>
       </div>
     </div>
