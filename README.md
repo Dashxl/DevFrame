@@ -4,7 +4,7 @@ My personal portfolio, built as an elevator ride: every section is a floor, and 
 
 ![DevFrame preview](docs/preview.png)
 
-[**Live site**](https://dev-frame.vercel.app)
+[**Live site**](https://sandro-ramirez.vercel.app)
 
 ---
 
@@ -46,7 +46,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 | Variable | Required | Description |
 | --- | :---: | --- |
-| `NEXT_PUBLIC_SITE_URL` | No | Public URL of the site, used for absolute links in link previews. Defaults to `https://dev-frame.vercel.app`. |
+| `NEXT_PUBLIC_SITE_URL` | No | Public URL of the site, used for absolute links in link previews. Defaults to `https://sandro-ramirez.vercel.app`. |
 
 ## Project structure
 

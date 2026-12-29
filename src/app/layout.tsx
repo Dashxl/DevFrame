@@ -10,7 +10,7 @@ const archivo = Archivo({
   variable: "--font-archivo",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://dev-frame.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sandro-ramirez.vercel.app";
 const title = "Sandro Ramírez — Full Stack & Mobile Developer";
 const description =
   "Full Stack and Mobile Developer building web and mobile products with Flutter, Next.js, TypeScript and Node.js.";
