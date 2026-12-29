@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { PhoneBody } from "@/components/ui/PhoneBody";
 import { cn } from "@/lib/utils";
 
 type Screen = { src: string; alt: string; caption: string };
@@ -99,7 +100,13 @@ export const PhoneDeck = ({ layout, backdrop, size, hands, active, front, onFron
                 }}
               >
                 <span className="deck-lean">
-                  <span aria-hidden className="deck-shadow" />
+                  {layout === "arc" ? (
+                    <span aria-hidden className="deck-body phone-body">
+                      <PhoneBody />
+                    </span>
+                  ) : (
+                    <span aria-hidden className="deck-shadow" />
+                  )}
                   <Image
                     src={screen.src}
                     alt={screen.alt}
@@ -107,8 +114,9 @@ export const PhoneDeck = ({ layout, backdrop, size, hands, active, front, onFron
                     height={size.height}
                     sizes="(min-width: 1024px) 24vw, (min-width: 768px) 38vw, 60vw"
                     draggable={false}
-                    className="relative h-auto w-full"
+                    className="deck-front relative h-auto w-full"
                   />
+                  {layout === "arc" && <span aria-hidden className="deck-glass phone-glare" />}
                   <span className="deck-label">{screen.caption}</span>
                 </span>
               </button>
