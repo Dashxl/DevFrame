@@ -81,7 +81,7 @@ const Scene = () => (
 
 const Wheel = ({ x }: { x: number }) => (
   <g transform={`translate(${x} 182)`}>
-    <circle r="30" fill="#1d0a12" />
+    <circle r="28" fill="#54424f" stroke="#7d6a78" strokeWidth="4" />
     <circle r="17" fill="#fbf5ec" />
     <path className="scene-wheel" d="M-15 0h30M0-15v30M-10.600-10.600l21.200 21.200M10.600-10.600l-21.200 21.200" stroke="#8d8390" strokeWidth="2.6" />
     <circle r="5.500" fill="#1d0a12" />

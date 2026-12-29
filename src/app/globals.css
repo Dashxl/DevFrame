@@ -646,18 +646,18 @@
   top: 75cqw;
   display: flex;
   align-items: center;
-  gap: 2.4cqw;
-  padding: 2.6cqw 5cqw;
+  gap: 1.8cqw;
+  padding: 2.3cqw 3.6cqw;
   border-radius: 99px;
   background: #fff;
   color: var(--color-noche);
-  font-size: 5.4cqw;
+  font-size: 4.9cqw;
   white-space: nowrap;
   box-shadow: 0 5cqw 10cqw -3cqw rgb(29 10 18 / 0.7);
   transform: translateZ(17cqw) rotate(6deg);
 }
 .brand-phone-tag svg {
-  width: 5.4cqw;
+  width: 4.4cqw;
 }
 .scene-wheel {
   transform-box: fill-box;
